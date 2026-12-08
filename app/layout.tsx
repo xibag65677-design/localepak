@@ -61,6 +61,9 @@ export const metadata: Metadata = {
       'msvalidate.01': '207473D434A6B2FA4E2217EFA3CB53DB',
     },
   },
+  other: {
+    'google-adsense-account': 'ca-pub-3418181778567170',
+  },
 }
 
 export const viewport = { width: 'device-width', initialScale: 1 }
