@@ -104,6 +104,17 @@ export default function RootLayout({
 
   gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
+        {/*
+          Google AdSense — owner-supplied 2026-12-08 (ca-pub-3418181778567170).
+          Verification + ad loader; afterInteractive so it never blocks
+          first paint on mobile.
+        */}
+        <Script
+          id="adsense-loader"
+          strategy="afterInteractive"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3418181778567170"
+          crossOrigin="anonymous"
+        />
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="help" href="/llms.txt" type="text/plain" title="LLM Context" />
         {/* Admin PWA manifest — the installed app opens directly to /admin. */}
