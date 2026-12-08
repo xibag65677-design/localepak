@@ -9,6 +9,7 @@ import ListBusinessCta from '@/components/list-business-cta'
 import { CITIES, CATEGORIES, TOP_CITIES } from '@/lib/data'
 import { SEED_BUSINESSES } from '@/lib/seed-businesses'
 import { CITY_INFO, generateCityCategoryContent } from '@/lib/seo-content'
+import { getComboKeywordOverride } from '@/lib/keyword-overrides'
 import MarkdownContent from '@/components/seo/markdown-content'
 import CityCategoryListings from './listings'
 import { getCityCategoryCards, getApprovedReviewAverages, getTopRatedCards } from '@/lib/public-listings'
@@ -93,8 +94,9 @@ export async function generateMetadata(props: {
   if (!city || !cat) {
     return { title: 'Page Not Found | LocalePak', robots: { index: false, follow: false } }
   }
-  const title = cityCategoryTitle(cat.name, city)
-  const description = metaDescription(city, cat.id, cat.name)
+  const kw = getComboKeywordOverride(cityToSlug(city), cat.id)
+  const title = kw?.title ?? cityCategoryTitle(cat.name, city)
+  const description = kw?.description ?? metaDescription(city, cat.id, cat.name)
   const listings = await getCachedCityCategoryCards(city, cityToSlug(city), cat.id, cat.name)
   const canonical = `https://www.localepak.com/city/${cityToSlug(city)}/${cat.id}`
   return {
@@ -121,6 +123,7 @@ export default async function CityCategoryPage(props: {
   const topRated = getTopRatedCards(listings, averages)
   const info = CITY_INFO[city]
   const guide = generateCityCategoryContent(city, cat.id)
+  const kw = getComboKeywordOverride(citySlug, cat.id)
   const otherCategories = CATEGORIES.filter(c => c.id !== cat.id).slice(0, 8)
   const otherCities = TOP_CITIES.filter(c => c !== city).slice(0, 10)
 
@@ -149,11 +152,17 @@ export default async function CityCategoryPage(props: {
               {city} · {info ? info.province : 'Pakistan'}
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-              {cat.name} <span className="text-emerald-400">in {city}</span>
+              {kw ? (
+                kw.h1
+              ) : (
+                <>
+                  {cat.name} <span className="text-emerald-400">in {city}</span>
+                </>
+              )}
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-              {cat.desc}. Browse the approved {cat.name.toLowerCase()} businesses listed in {city} so far,
-              read our local guide, and contact providers directly by phone or WhatsApp.
+              {kw?.heroIntro ??
+                `${cat.desc}. Browse the approved ${cat.name.toLowerCase()} businesses listed in ${city} so far, read our local guide, and contact providers directly by phone or WhatsApp.`}
             </p>
             <p className="text-xs text-slate-400 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-emerald-400" />
@@ -232,7 +241,7 @@ export default async function CityCategoryPage(props: {
                 className="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-emerald-500 hover:shadow-md transition-all group"
               >
                 <Building2 className="w-6 h-6 text-emerald-600 mb-2" />
-                <h3 className="font-bold text-slate-900 text-sm group-hover:text-emerald-600">{c.name} in {city}</h3>
+                <h3 className="font-bold text-slate-900 text-sm group-hover:text-emerald-600">{getComboKeywordOverride(citySlug, c.id)?.h1 ?? `${c.name} in ${city}`}</h3>
                 <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{c.desc}</p>
               </Link>
             ))}
@@ -251,7 +260,7 @@ export default async function CityCategoryPage(props: {
                 href={`/city/${cityToSlug(c)}/${cat.id}`}
                 className="px-3.5 py-2 bg-white border border-slate-200 rounded-xl hover:border-emerald-500 text-xs font-medium inline-flex items-center gap-1"
               >
-                {cat.name} in {c}
+                {getComboKeywordOverride(cityToSlug(c), cat.id)?.h1 ?? `${cat.name} in ${c}`}
                 <ArrowRight className="w-3 h-3" />
               </Link>
             ))}

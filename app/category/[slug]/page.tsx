@@ -156,6 +156,23 @@ export default async function CategoryPage(props: {
           )}
         </section>
 
+        {/* How to choose a provider in this category */}
+        <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-6">
+          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            How to Choose a {cat.name} Provider
+          </h2>
+          <p className="text-sm text-slate-500">
+            The listings above are the real {cat.name.toLowerCase()} providers on LocalePak. Run these five checks before you choose one.
+          </p>
+          <ol className="space-y-3 list-decimal pl-5 text-sm text-slate-700">
+            <li className="pl-1"><strong className="text-slate-900">Match the service to the job</strong> — compare the services each listing actually offers, in the words customers use, not a generic menu.</li>
+            <li className="pl-1"><strong className="text-slate-900">Check the listing details</strong> — a real business name, a current city or service area, a reachable phone or website, and opening hours.</li>
+            <li className="pl-1"><strong className="text-slate-900">Compare side by side</strong> — services, location, hours, contact options and verification status, across the listings on this page and in your city.</li>
+            <li className="pl-1"><strong className="text-slate-900">Verify what matters</strong> — for regulated or safety-critical work, confirm licences, qualifications and official registration yourself.</li>
+            <li className="pl-1"><strong className="text-slate-900">Ask before you commit</strong> — what is included and excluded, the expected timeline, and the price or quote process.</li>
+          </ol>
+        </section>
+
         {/* Browse by city */}
         <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
           <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">

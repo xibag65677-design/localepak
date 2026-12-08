@@ -30,6 +30,13 @@ export const RATE_LIMITS = {
    * 20 results per page + this limit + public fields only).
    */
   api: { limit: 60, windowMs: 60 * 1000 },
+  /**
+   * AI agent routes (/api/ai/*): 10 requests per minute per IP.
+   * Each call costs a Gemini request on the free tier, so the cap
+   * is tight on purpose; the admin route is additionally UID-gated
+   * and the listing route is signed-in-only.
+   */
+  ai: { limit: 10, windowMs: 60 * 1000 },
 } as const satisfies Record<string, RateLimitPreset>
 
 export type RateLimitResult = {

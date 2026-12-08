@@ -5,35 +5,58 @@ import { db } from '@/lib/firebase'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { toast } from 'sonner'
 import { ShieldCheck, ShieldOff } from 'lucide-react'
+import {
+  FREE_QUOTA_CYCLE_DAYS,
+  FREE_QUOTA_PER_CYCLE,
+  freeQuotaNextOpenLabel,
+} from '@/lib/tiers'
+import { getFreeQuota, resetFreeQuota, type FreeQuotaState } from '@/lib/free-quota'
 
 /**
- * Admin → Settings: the site-protection toggle.
+ * Admin → Settings: the site-protection toggle + the free-listing quota.
  *
- * ON (default): view-source / devtools shortcuts and the right-click menu
- * are blocked for every visitor. OFF: the guard stands down so the owner
- * can test the site with devtools — turn it back ON when testing is done.
- * The value lives in Firestore (settings/site, protectionEnabled); only
- * an admin can write it (see firestore.rules).
+ * Site protection — ON (default): view-source / devtools shortcuts and
+ * the right-click menu are blocked for every visitor. OFF: the guard
+ * stands down so the owner can test the site with devtools — turn it
+ * back ON when testing is done. The value lives in Firestore
+ * (settings/site, protectionEnabled); only an admin can write it
+ * (see firestore.rules).
+ *
+ * Free-listing quota — free listings are approved up to 10 per 90-day
+ * cycle (settings/site: freeQuotaCycleStart + freeQuotaUsed). When the
+ * quota is full, the Free option is disabled on the add-listing forms
+ * and approving a free listing is blocked. Approving a free listing
+ * while the quota is open uses one slot automatically.
  */
 export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true)
   const [protection, setProtection] = useState(true) // default ON
   const [saving, setSaving] = useState(false)
+  const [quota, setQuota] = useState<FreeQuotaState | null>(null)
+  const [quotaResetting, setQuotaResetting] = useState(false)
 
   useEffect(() => {
-    getDoc(doc(db, 'settings', 'site'))
-      .then((snap) => {
+    ;(async () => {
+      try {
+        const snap = await getDoc(doc(db, 'settings', 'site'))
         if (
           snap.exists() &&
           typeof (snap.data() as any).protectionEnabled === 'boolean'
         ) {
           setProtection((snap.data() as any).protectionEnabled)
         }
-      })
-      .catch(() => {
+      } catch {
         // Unreadable (doc missing or rules not published yet) => ON.
-      })
-      .finally(() => setLoading(false))
+      }
+      // Quota: read through the shared helper (code defaults apply
+      // when the doc has no quota fields yet).
+      try {
+        setQuota(await getFreeQuota())
+      } catch {
+        // Unreadable — the quota section shows a fallback note.
+      }
+      setLoading(false)
+    })()
   }, [])
 
   const setProtectionValue = async (next: boolean) => {
@@ -54,6 +77,19 @@ export default function AdminSettingsPage() {
       toast.error('Could not save the setting. Please try again.')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const handleQuotaReset = async () => {
+    setQuotaResetting(true)
+    try {
+      await resetFreeQuota()
+      setQuota(await getFreeQuota())
+      toast.success('Free quota reset — a new 90-day cycle starts today (0 of 10 used).')
+    } catch {
+      toast.error('Could not reset the quota. Please try again.')
+    } finally {
+      setQuotaResetting(false)
     }
   }
 
@@ -117,6 +153,65 @@ export default function AdminSettingsPage() {
             )}
           </div>
         )}
+      </section>
+
+      <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+        <div className="min-w-0">
+          <h2 className="font-extrabold text-slate-900">Free listing quota</h2>
+          <p className="text-sm text-slate-500 leading-relaxed">
+            Free listings are approved up to {FREE_QUOTA_PER_CYCLE} per {FREE_QUOTA_CYCLE_DAYS}-day
+            cycle. When the quota is full, the Free option is disabled on the add-listing forms and
+            approving a free listing is blocked. Approving a free listing while the quota is open uses
+            one slot automatically.
+          </p>
+        </div>
+
+        {loading || !quota ? (
+          <p className="text-sm text-slate-500">Loading quota status...</p>
+        ) : (
+          <dl className="text-sm text-slate-700 space-y-1">
+            <div className="flex gap-2">
+              <dt className="font-bold">Cycle start:</dt>
+              <dd>{quota.cycleStart}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-bold">Used:</dt>
+              <dd>
+                {quota.used} of {FREE_QUOTA_PER_CYCLE}
+              </dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-bold">Status:</dt>
+              <dd>
+                {quota.isOpen
+                  ? `Open — ${FREE_QUOTA_PER_CYCLE - quota.used} free slot${FREE_QUOTA_PER_CYCLE - quota.used === 1 ? '' : 's'} left`
+                  : 'Full — Free is disabled on the add-listing forms'}
+              </dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-bold">Next reset:</dt>
+              <dd>
+                {quota.nextResetLabel} (next free listings open{' '}
+                {freeQuotaNextOpenLabel(quota.cycleStart)})
+              </dd>
+            </div>
+          </dl>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={handleQuotaReset}
+            disabled={quotaResetting || loading}
+            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-sm font-bold rounded-xl cursor-pointer"
+          >
+            {quotaResetting ? 'Resetting...' : 'Reset quota (start a new 90-day cycle)'}
+          </button>
+          <p className="text-xs text-slate-400">
+            Resetting starts a fresh cycle today with 0 of {FREE_QUOTA_PER_CYCLE} used. A cycle also
+            rolls over automatically once 90 days have passed.
+          </p>
+        </div>
       </section>
     </div>
   )

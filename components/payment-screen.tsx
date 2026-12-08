@@ -138,10 +138,15 @@ export default function PaymentScreen({
         </p>
       </div>
 
-      <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between gap-3">
+      <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">{def.label} listing</p>
           <p className="text-xs text-slate-600 mt-0.5">{def.tagline}</p>
+          <ul className="mt-2 space-y-0.5">
+            {def.features.map((f) => (
+              <li key={f} className="text-[11px] text-slate-600 leading-snug">• {f}</li>
+            ))}
+          </ul>
         </div>
         <p className="font-extrabold text-emerald-700 text-lg whitespace-nowrap">{formatPKR(def.price)}</p>
       </div>

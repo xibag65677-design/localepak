@@ -63,7 +63,7 @@ export async function queueWelcomeEmail(to: string, ownerName?: string): Promise
     'Welcome to LocalePak, and thank you for creating your account.',
     '',
     'From your dashboard you can now:',
-    '- Add a business listing (plans from PKR 99) and get found by customers across Pakistan',
+    '- Add a business listing for free and get found by customers across Pakistan',
     '- Add a company profile',
     '- Post a job and reach candidates',
     '',
@@ -82,7 +82,7 @@ export async function queueWelcomeEmail(to: string, ownerName?: string): Promise
     <p>Welcome to <strong>LocalePak</strong>, and thank you for creating your account.</p>
     <p>From your dashboard you can now:</p>
     <ul>
-      <li>Add a <strong>business listing</strong> (plans from PKR 99) and get found by customers across Pakistan</li>
+      <li>Add a <strong>business listing</strong> for free and get found by customers across Pakistan</li>
       <li>Add a <strong>company profile</strong></li>
       <li><strong>Post a job</strong> and reach candidates</li>
     </ul>

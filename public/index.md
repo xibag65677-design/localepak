@@ -1,8 +1,8 @@
 # LocalePak
 
-> LocalePak is Pakistan's business directory. Find local businesses, companies,
+> LocalePak is Pakistan's free business directory. Find local businesses, companies,
 > professionals and jobs across 183 cities and 24 categories — or list
-> your own business from PKR 99, one-time.
+> your own business free.
 
 - Home: https://www.localepak.com/
 - Browse businesses: https://www.localepak.com/businesses
@@ -48,9 +48,9 @@ listings go live once approved by an admin.
 2. Submit your listing at https://www.localepak.com/add-business (or https://www.localepak.com/add-company for a
    company, https://www.localepak.com/add-job for a job, https://www.localepak.com/add-professional for a
    professional profile).
-3. Choose a tier — Basic PKR 99, Premium PKR 199, Featured PKR 299,
-   one-time — and pay by Easypaisa, JazzCash or bank transfer with a
-   payment screenshot.
+3. Choose a plan — Free, or a Basic, Premium or Featured fast-track plan
+   (prices appear only on the payment screen) — and, for a fast-track plan,
+   pay by Easypaisa, JazzCash or bank transfer with a payment screenshot.
 4. Your listing goes live after admin approval.
 
 Full pricing: https://www.localepak.com/pricing.md. Authentication for agents:

@@ -69,7 +69,7 @@ const RESOURCES = [
     name: 'pricing.md',
     href: '/pricing.md',
     format: 'text/markdown',
-    what: 'Listing tiers in plain markdown: Basic PKR 99, Premium PKR 199, Featured PKR 299, one-time.',
+    what: 'Listing tiers in plain markdown: Free listing, plus Basic, Premium and Featured fast-track plans (prices shown only on the payment screen).',
   },
   {
     name: 'index.md',
@@ -503,10 +503,10 @@ curl https://www.localepak.com/sitemap.xml`}
                 </h2>
               </div>
               <p className="mt-4 leading-relaxed text-slate-600">
-                Listing a business costs <strong className="text-slate-900">PKR 99 (Basic)</strong>,{' '}
-                <strong className="text-slate-900">PKR 199 (Premium)</strong>, or{' '}
-                <strong className="text-slate-900">PKR 299 (Featured)</strong> — one-time
-                per listing. Browsing and reading are free, and so is the
+                Listing a business is <strong className="text-slate-900">free</strong> — free listings are
+                reviewed before approval, up to 10 approved free listings per 90 days. Fast-track plans
+                (Basic, Premium, Featured) are available if you want your listing sooner; their prices
+                appear only on the payment screen. Browsing and reading are free, and so is the
                 read-only API and MCP server (60 requests per minute per IP,
                 20 results per page). Full details in{' '}
                 <a href="/pricing.md" className="font-semibold text-emerald-600 hover:text-emerald-700">

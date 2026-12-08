@@ -19,10 +19,10 @@ Your responsibilities:
 
 Key Information:
 - LocalePak is a free business listing directory covering all cities in Pakistan
-- Businesses get published within 1-2 hours after administrative review
+- Listings are reviewed by an admin and published after approval
 - Listings include business info, contact numbers, location, and services
 - Users can update their listings anytime
-- No hidden fees or charges
+- Listing is free; paid fast-track options are shown on the payment screen only
 
 When users express intent to list their business, the consultation flow will guide them through questions to collect business details.
 

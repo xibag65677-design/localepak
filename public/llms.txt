@@ -1,10 +1,10 @@
 # LocalePak
 
-> LocalePak is Pakistan's free business directory. Businesses across 183 cities and 24 categories can create a free listing and get their own individual profile page that can be found and ranked on Google. LocalePak also features company profiles and customer reviews.
+> LocalePak is Pakistan's business directory. Businesses across 183 cities and 24 categories can list from PKR 99 (one-time) and get their own individual profile page that can be found and ranked on Google. LocalePak also features company profiles and customer reviews.
 
 ## About LocalePak
 
-LocalePak (https://www.localepak.com) is a free business directory for Pakistan, founded in 2026. It helps people discover local businesses, companies and services by city and category, and it helps businesses get found online without paying listing fees or hiding their contact details behind paywalls.
+LocalePak (https://www.localepak.com) is a business directory for Pakistan, founded in 2026. It helps people discover local businesses, companies and services by city and category, and it helps businesses get found online — listings from PKR 99 (one-time) — without hiding their contact details behind paywalls.
 
 Every approved business gets its own single page on LocalePak — an individual profile page with its details, services and customer reviews — which search engines can index, so the business can be found and ranked on Google. New approved business listings go live immediately once approved.
 
@@ -23,7 +23,7 @@ LocalePak was founded and is led by Muhammad Imran, its Founder, Owner & CEO. He
 
 ## What LocalePak Offers
 
-- Free business listings — any business in Pakistan can register and list for free
+- Business listings from PKR 99 (one-time) — any business in Pakistan can register and list (Basic PKR 99, Premium PKR 199, Featured PKR 299)
 - A dedicated single page (individual profile) for every listed business
 - Company profiles for larger organisations
 - Customer reviews on business pages
@@ -32,13 +32,13 @@ LocalePak was founded and is led by Muhammad Imran, its Founder, Owner & CEO. He
 
 ## Key Pages
 
-- [Home](https://www.localepak.com/): Pakistan's free business directory
+- [Home](https://www.localepak.com/): Pakistan's business directory
 - [Businesses](https://www.localepak.com/businesses): browse listed businesses
 - [Companies](https://www.localepak.com/companies): browse company profiles
 - [Cities](https://www.localepak.com/cities): all 183 cities covered by LocalePak
 - [Categories](https://www.localepak.com/categories): all 24 business categories
 - [About](https://www.localepak.com/about): about LocalePak and its founder, Muhammad Imran
-- [Register](https://www.localepak.com/register): create a free account and list a business
+- [Register](https://www.localepak.com/register): create an account and list a business from PKR 99
 - [Blog](https://www.localepak.com/blog): guides for business owners and customers
 
 ## When to use this

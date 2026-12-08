@@ -6,10 +6,18 @@ export interface BlogContentLink {
   external?: boolean
 }
 
+export interface BlogContentTable {
+  headers: string[]
+  rows: string[][]
+  caption?: string
+}
+
 export interface BlogContentSection {
   heading: string
   paragraphs: string[]
   bullets?: string[]
+  numbered?: string[]
+  table?: BlogContentTable
   links?: BlogContentLink[]
   callout?: string
 }
@@ -61,6 +69,36 @@ export default function ArticleContent({ content }: { content: BlogContentDocume
             <ul className="space-y-2 text-sm text-slate-700 pl-5 border-l-4 border-emerald-500">
               {section.bullets.map((bullet) => <li key={bullet}>• {bullet}</li>)}
             </ul>
+          )}
+          {section.numbered && (
+            <ol className="space-y-2 text-sm text-slate-700 pl-5 border-l-4 border-emerald-500 list-decimal">
+              {section.numbered.map((step) => <li key={step} className="pl-1">{step}</li>)}
+            </ol>
+          )}
+          {section.table && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-slate-700 border border-slate-200 rounded-xl overflow-hidden">
+                {section.table.caption && (
+                  <caption className="text-left text-xs font-bold text-slate-500 pb-2">{section.table.caption}</caption>
+                )}
+                <thead>
+                  <tr className="bg-emerald-50 text-left">
+                    {section.table.headers.map((header) => (
+                      <th key={header} className="px-4 py-3 font-bold text-slate-900 border-b border-slate-200">{header}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, rowIndex) => (
+                    <tr key={rowIndex} className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                      {row.map((cell, cellIndex) => (
+                        <td key={cellIndex} className="px-4 py-3 align-top border-b border-slate-100">{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
           {section.links && section.links.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">

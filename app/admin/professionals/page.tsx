@@ -11,6 +11,7 @@ import { RejectPanel, DeletePanel, moderateReject, moderateDelete } from '@/comp
 import { resolveOwnerEmails } from '@/lib/owner-contact'
 import { queueListingApprovedEmail } from '@/lib/mail'
 import { revalidateApprovedListing } from '@/lib/revalidate'
+import { claimFreeQuotaSlot } from '@/lib/free-quota'
 import { tierLabel } from '@/lib/tiers'
 
 type Item = { id: string; data: any }
@@ -65,13 +66,30 @@ export default function AdminProfessionalsPage() {
     }
   }
 
-  const approve = (item: Item) => {
+  const approve = async (item: Item) => {
     // Paid-listing guard: a profile whose payment is still unverified
     // must be approved through Payment Proofs, not from here. Legacy
     // profiles (no paymentStatus field) are unaffected.
     if (item.data.paymentStatus === 'awaiting_payment' || item.data.paymentStatus === 'payment_rejected') {
       toast.error('Payment not verified yet — verify the proof in Payment Proofs first.')
       return
+    }
+    // Free-quota guard: approving a free listing uses one of the 10
+    // slots per 90-day cycle. When the quota is full the approval is
+    // blocked (the owner can still choose a fast-track plan instead).
+    if (item.data.tier === 'free') {
+      try {
+        const { claimed, nextResetLabel } = await claimFreeQuotaSlot()
+        if (!claimed) {
+          toast.error(
+            `Free quota is full — next free listings open ${nextResetLabel}. Ask the owner to choose a fast-track plan, or reset the quota in Settings.`,
+          )
+          return
+        }
+      } catch {
+        toast.error('Could not check the free quota — please try again.')
+        return
+      }
     }
     return patch(
       item.id,

@@ -53,9 +53,10 @@ To list or manage a business on LocalePak:
 3. Sign in and submit your listing from https://www.localepak.com/add-business (business),
    https://www.localepak.com/add-company (company), https://www.localepak.com/add-job (job post) or
    https://www.localepak.com/add-professional (professional profile).
-4. Choose a listing tier (see https://www.localepak.com/pricing.md). Payment is made by
-   Easypaisa, JazzCash or bank transfer, with a payment screenshot
-   uploaded on the site. Your listing goes live after admin approval.
+4. Choose a listing plan (see https://www.localepak.com/pricing.md). For a
+   fast-track plan, payment is made by Easypaisa, JazzCash or bank
+   transfer, with a payment screenshot uploaded on the site. Free listings
+   need no payment. Your listing goes live after admin approval.
 
 Business owners manage their listings from the website dashboard
 (https://www.localepak.com/dashboard). Agents acting for a business

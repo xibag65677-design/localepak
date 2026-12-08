@@ -128,7 +128,7 @@ export default function AdminPaymentsPage() {
                 ? 'professionals'
                 : 'businesses'
         if (data.listingId) {
-          // Featured tier (PKR 299) buys visible featuring: the listing
+          // Featured tier buys visible featuring: the listing
           // is flagged featured + featuredAt so the homepage Featured
           // Businesses section picks it up. Basic/Premium leave an
           // admin-set featured flag untouched (never cleared here).

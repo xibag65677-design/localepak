@@ -15,6 +15,7 @@ import { safeErrorMessage } from '@/lib/user-error'
 import { isReleased, releaseDateLabel } from '@/lib/release'
 import { notifyAdminNewPaymentProof, queueSubmissionEmails } from '@/lib/mail'
 import PaymentScreen from '@/components/payment-screen'
+import FeaturedOnBadgeBox from '@/components/featured-on-badge-box'
 import { tierLabel, tierPrice, formatPKR, canEditTier, projectLimitFor, blogLimitFor, LISTING_COLLECTION, isValidProject, type ListingTier, type Project } from '@/lib/tiers'
 import { EDITABLE_FIELDS, EDITABLE_FIELD_LABELS, sanitizeChanges } from '@/lib/edit-requests'
 
@@ -370,17 +371,21 @@ export default function DashboardPage() {
     }
   }
 
-  // ---- Blog posts (owners of a Featured listing, max 2) ----
+  // ---- Blog posts (owners of a Premium listing, max 3, or a
+  // Featured listing, max 5) ----
   const handleBlogSubmit = async () => {
     if (!user) return
-    const featuredListing = listings.find((l) => l.tier === 'featured' && l.status === 'approved')
-    if (!featuredListing) {
-      toast.error('Blog posts are available on Featured listings.')
+    const blogListing =
+      listings.find((l) => l.tier === 'featured' && l.status === 'approved') ||
+      listings.find((l) => l.tier === 'premium' && l.status === 'approved')
+    if (!blogListing) {
+      toast.error('Blog posts are available on Premium and Featured listings.')
       return
     }
+    const blogLimit = blogLimitFor(blogListing.tier)
     const used = blogPosts.filter((p) => p.data.status !== 'rejected').length
-    if (used >= blogLimitFor('featured')) {
-      toast.error('You have already used your 2 blog posts.')
+    if (used >= blogLimit) {
+      toast.error(`You have already used your ${blogLimit} blog posts.`)
       return
     }
     if (!blogTitle.trim() || blogContent.trim().length < 100) {
@@ -406,9 +411,9 @@ export default function DashboardPage() {
         authorId: user.uid,
         authorName: user.displayName || '',
         authorEmail: user.email || '',
-        listingId: featuredListing.id,
-        listingType: typeKey(featuredListing.type),
-        listingName: featuredListing.name,
+        listingId: blogListing.id,
+        listingType: typeKey(blogListing.type),
+        listingName: blogListing.name,
         status: 'pending',
         createdAt: serverTimestamp(),
       })
@@ -541,7 +546,7 @@ export default function DashboardPage() {
                     <Building2 className="w-6 h-6" />
                   </div>
                   <h3 className="font-extrabold text-slate-900">Add Business</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Business listing — plans from PKR 99, verified before approval.</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">Business listing — free to list, verified before approval.</p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600">
                     <PlusCircle className="w-4 h-4" /> Add now
                   </span>
@@ -551,7 +556,7 @@ export default function DashboardPage() {
                     <Factory className="w-6 h-6" />
                   </div>
                   <h3 className="font-extrabold text-slate-900">Add Company</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Company profile — plans from PKR 99, verified before approval.</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">Company profile — free to list, verified before approval.</p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600">
                     <PlusCircle className="w-4 h-4" /> Add now
                   </span>
@@ -561,7 +566,7 @@ export default function DashboardPage() {
                     <Briefcase className="w-6 h-6" />
                   </div>
                   <h3 className="font-extrabold text-slate-900">Post a Job</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Job post — plans from PKR 99, verified before approval.</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">Job post — free to list, verified before approval.</p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600">
                     <PlusCircle className="w-4 h-4" /> Post now
                   </span>
@@ -571,7 +576,7 @@ export default function DashboardPage() {
                     <UserRound className="w-6 h-6" />
                   </div>
                   <h3 className="font-extrabold text-slate-900">Add Professional Profile</h3>
-                  <p className="text-xs text-slate-500 leading-relaxed">Your professional profile — plans from PKR 99, verified before approval.</p>
+                  <p className="text-xs text-slate-500 leading-relaxed">Your professional profile — free to list, verified before approval.</p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600">
                     <PlusCircle className="w-4 h-4" /> Add now
                   </span>
@@ -583,6 +588,7 @@ export default function DashboardPage() {
                   <ClipboardList className="w-5 h-5 text-emerald-600" />
                   My Listings
                 </h2>
+                {!listingsLoading && listings.length > 0 && <FeaturedOnBadgeBox />}
                 {listingsLoading ? (
                   <p className="text-sm text-slate-500">Loading your listings...</p>
                 ) : listings.length === 0 ? (
@@ -617,7 +623,10 @@ export default function DashboardPage() {
                       // listing's status/paymentStatus/tier); admin approval
                       // of that proof is what re-approves the listing.
                       const tierProofPending = !!proof?.tier && proof.status === 'pending'
-                      const rejectedTierResubmit = item.status === 'rejected' && !!item.tier && !tierProofPending
+                      // Paid tiers only: a rejected FREE listing needs no
+                      // payment panel (its owner resubmits or upgrades).
+                      const rejectedTierResubmit =
+                        item.status === 'rejected' && !!item.tier && item.tier !== 'free' && !tierProofPending
                       const needsPayment =
                         ((item.paymentStatus === 'awaiting_payment' || item.paymentStatus === 'payment_rejected') &&
                           !tierProofPending) ||
@@ -653,7 +662,7 @@ export default function DashboardPage() {
                               )}
                               {item.tier && (
                                 <span className="px-2.5 py-1 rounded-full text-[11px] font-bold border bg-slate-900 text-white border-slate-900">
-                                  {tierLabel(item.tier)} · {formatPKR(tierPrice(item.tier))}
+                                  {item.tier === 'free' ? 'Free' : `${tierLabel(item.tier)} · ${formatPKR(tierPrice(item.tier))}`}
                                 </span>
                               )}
                               <span
@@ -1070,10 +1079,17 @@ export default function DashboardPage() {
               </section>
 
               {(() => {
-                const featuredListing = listings.find((l) => l.tier === 'featured' && l.status === 'approved')
+                // Blog posts are a Premium (3) / Featured (5) benefit — the
+                // eligible listing is the owner's Featured listing, else
+                // their Premium one. Free and Basic listings have no blog
+                // posts.
+                const blogListing =
+                  listings.find((l) => l.tier === 'featured' && l.status === 'approved') ||
+                  listings.find((l) => l.tier === 'premium' && l.status === 'approved')
                 const used = blogPosts.filter((p) => p.data.status !== 'rejected').length
-                const remaining = Math.max(0, blogLimitFor('featured') - used)
-                if (!featuredListing) return null
+                const limit = blogLimitFor(blogListing?.tier)
+                const remaining = Math.max(0, limit - used)
+                if (!blogListing) return null
                 return (
                   <section className="bg-white rounded-3xl border border-slate-200 p-8 space-y-5" aria-label="My blog posts">
                     <h2 className="font-extrabold text-slate-900 text-lg flex items-center gap-2">
@@ -1081,7 +1097,8 @@ export default function DashboardPage() {
                       My Blog Posts
                     </h2>
                     <p className="text-xs text-slate-500 leading-relaxed">
-                      Your Featured listing “{featuredListing.name}” includes up to 2 blog posts. You have used {used} of 2
+                      Your {tierLabel(blogListing.tier)} listing “{blogListing.name}” includes up to {limit} blog
+                      posts. You have used {used} of {limit}
                       {remaining > 0 ? ` — ${remaining} left.` : '.'} Approved posts appear on the public LocalePak blog.
                     </p>
                     {blogPosts.length > 0 && (

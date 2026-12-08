@@ -9,6 +9,7 @@ import ListBusinessCta from '@/components/list-business-cta'
 import { CITIES, CATEGORIES } from '@/lib/data'
 import { CITY_INFO, generateCityContent } from '@/lib/seo-content'
 import { getCitySeoCopy } from '@/lib/seo-directory-content'
+import { getCityKeywordOverride, getComboKeywordOverride } from '@/lib/keyword-overrides'
 import { BreadcrumbSchema } from '@/components/seo/breadcrumb-schema'
 import MarkdownContent from '@/components/seo/markdown-content'
 import { getCityCards, getApprovedReviewAverages, getTopRatedCards } from '@/lib/public-listings'
@@ -76,10 +77,11 @@ export async function generateMetadata(props: {
   // never promises a ranking the page does not show.
   const averages = await getCachedReviewAverages()
   const topRated = getTopRatedCards(cards, averages)
-  const title = topRated.length > 0
+  const kw = getCityKeywordOverride(cityToSlug(city))
+  const title = kw?.title ?? (topRated.length > 0
     ? `Best Businesses in ${city} – Top Rated | LocalePak`
-    : cityTitle(city)
-  const description = cityDescription(city, info?.province)
+    : cityTitle(city))
+  const description = kw?.description ?? cityDescription(city, info?.province)
   const canonical = `https://www.localepak.com/city/${cityToSlug(city)}/`
   return {
     title,
@@ -104,6 +106,7 @@ export default async function CityPage(props: {
   const topRated = getTopRatedCards(listings, averages)
   const info = CITY_INFO[city]
   const copy = getCitySeoCopy(slug)
+  const kw = getCityKeywordOverride(slug)
   const guide = generateCityContent(city)
   const otherCities = CITIES.filter(c => c !== city).slice(0, 12)
   const provinceCities = info?.province
@@ -124,10 +127,16 @@ export default async function CityPage(props: {
               {info ? `${info.province}, Pakistan` : 'Pakistan'}
             </span>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-              Businesses in <span className="text-emerald-400">{city}</span>
+              {kw && kw.h1 !== `Businesses in ${city}` ? (
+                kw.h1
+              ) : (
+                <>
+                  Businesses in <span className="text-emerald-400">{city}</span>
+                </>
+              )}
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
-              {copy?.intro || (info
+              {kw?.heroIntro || copy?.intro || (info
                 ? `${city} is ${info.description}. Use this guide to explore the city's main business sectors and browse services by category.`
                 : `Explore the main business sectors of ${city} and browse local services by category on LocalePak.`)}
             </p>
@@ -214,7 +223,7 @@ export default async function CityPage(props: {
                   className="bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-emerald-500 hover:shadow-md transition-all group"
                 >
                   <Building2 className="w-6 h-6 text-emerald-600 mb-2" />
-                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-emerald-600">{cat.name} in {city}</h3>
+                  <h3 className="font-bold text-slate-900 text-sm group-hover:text-emerald-600">{getComboKeywordOverride(slug, cat.id)?.h1 ?? `${cat.name} in ${city}`}</h3>
                   <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">{cat.desc}</p>
                   <p className="text-[11px] font-bold text-emerald-700 mt-2">
                     {count === 0 ? 'No listings yet' : count === 1 ? '1 listing' : `${count} listings`}
@@ -282,6 +291,23 @@ export default async function CityPage(props: {
               ))}
             </div>
           )}
+        </section>
+
+        {/* How to choose a business in this city */}
+        <section className="py-14 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-6">
+          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            How to Choose a Business in {city}
+          </h2>
+          <p className="text-sm text-slate-500">
+            The listings above are the real {city} businesses on LocalePak. Run these five checks before you call or visit.
+          </p>
+          <ol className="space-y-3 list-decimal pl-5 text-sm text-slate-700">
+            <li className="pl-1"><strong className="text-slate-900">Match the category to the job</strong> — browse the category that names the trade you need, in {city}, rather than the city alone.</li>
+            <li className="pl-1"><strong className="text-slate-900">Check the listing details</strong> — a real business name, a current address or service area, a reachable phone or website, and opening hours.</li>
+            <li className="pl-1"><strong className="text-slate-900">Compare side by side</strong> — services, location, hours, contact options and verification status. The first result is not automatically the best.</li>
+            <li className="pl-1"><strong className="text-slate-900">Verify what matters</strong> — for regulated or safety-critical work, confirm licences and qualifications with the official authority.</li>
+            <li className="pl-1"><strong className="text-slate-900">Ask before you commit</strong> — what is included and excluded, the expected timeline, and the price or quote process.</li>
+          </ol>
         </section>
 
         {/* City guide */}

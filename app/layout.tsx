@@ -1,9 +1,16 @@
 import type { Metadata } from 'next'
+import Script from 'next/script'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import ClientProviders from '@/components/client-providers'
-import DeferredAnalytics from '@/components/deferred-analytics'
+import ProtectionGuard from '@/components/protection-guard'
+import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
 import { founderPersonSchema, organizationSchema } from '@/lib/organization-schema'
+
+// Google Analytics measurement ID, owner-supplied 2026-10-25. Defined
+// once and referenced by both the loader URL and the gtag config call, so
+// the tag exists in exactly one place (one Google tag per page).
+const GA_MEASUREMENT_ID = 'G-77B4J5JX5F'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -14,7 +21,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Pakistan Business Directory – Find & List Businesses Free | LocalePak",
-  description: "LocalePak is Pakistan's free business directory. Find local businesses by city & category — or add your business listing free and get a public profile page that search engines can read.",
+  description: "LocalePak — Pakistan business directory. Find businesses by city and category, or list yours from PKR 99 with a public profile page Google can read.",
   metadataBase: new URL('https://www.localepak.com'),
   keywords: [
     'business directory Pakistan',
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Pakistan Business Directory – Find & List Businesses Free | LocalePak",
-    description: "LocalePak is Pakistan's free business directory. Find local businesses by city & category — or add your business listing free and get a public profile page that search engines can read.",
+    description: "LocalePak — Pakistan business directory. Find businesses by city and category, or list yours from PKR 99 with a public profile page Google can read.",
     url: 'https://www.localepak.com/',
     siteName: 'LocalePak',
     locale: 'en_PK',
@@ -41,7 +48,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Pakistan Business Directory – Find & List Businesses Free | LocalePak",
-    description: "LocalePak is Pakistan's free business directory. Find local businesses by city & category — or add your business listing free and get a public profile page that search engines can read.",
+    description: "LocalePak — Pakistan business directory. Find businesses by city and category, or list yours from PKR 99 with a public profile page Google can read.",
     images: ['https://www.localepak.com/logo.png'],
   },
   robots: {
@@ -80,17 +87,34 @@ export default function RootLayout({
     <html lang="en" className={plusJakartaSans.variable}>
       <head>
         {/*
-          Google tag + Microsoft Clarity load through DeferredAnalytics
-          (components/deferred-analytics.tsx): they fire only after first
-          paint / idle, never in the critical load window. PageSpeed
-          flagged GTM at 178 KiB / 292ms main-thread and Clarity at 96ms
-          even with lazyOnload, because lazyOnload still fires right after
-          window load, inside the lab trace window.
-          The images.unsplash.com preconnect was removed 2026-11-11:
-          PageSpeed reported it unused (no image on the page comes from
-          Unsplash at first paint).
+          Google tag (gtag.js) — owner-supplied; lazyOnload so analytics
+          never competes with the first paint on mobile. The loader and
+          the config share the lazyOnload strategy, so they run in order
+          after the page loads; pageviews are still recorded.
         */}
+        <Script
+          id="gtag-loader"
+          strategy="lazyOnload"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        />
+        <Script id="gtag-config" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
         <link rel="help" href="/llms.txt" type="text/plain" title="LLM Context" />
+        {/* Admin PWA manifest — the installed app opens directly to /admin. */}
+        <link rel="manifest" href="/manifest.webmanifest" />
+        {/* Capture beforeinstallprompt before React hydrates, so the
+            Install App button never misses the one-time event on mobile. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__deferredInstallPrompt=e;window.dispatchEvent(new Event('bip-ready'));});`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, founderPersonSchema, websiteSchema]) }}
@@ -98,8 +122,12 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased bg-[#FAFAFA] text-[#09090B] pb-16 md:pb-0 min-h-screen selection:bg-emerald-600 selection:text-white">
         {children}
+        <ProtectionGuard />
         <ClientProviders />
-        <DeferredAnalytics />
+        <ServiceWorkerRegister />
+        <Script id="ms-clarity" strategy="lazyOnload">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z22cr0frhy");`}
+        </Script>
       </body>
     </html>
   )

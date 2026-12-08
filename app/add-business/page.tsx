@@ -18,6 +18,7 @@ import { writeOwnerContact } from '@/lib/owner-contact'
 import { queueSubmissionEmails } from '@/lib/mail'
 import TierSelect from '@/components/tier-select'
 import PaymentScreen from '@/components/payment-screen'
+import { getFreeQuota } from '@/lib/free-quota'
 import type { ListingTier } from '@/lib/tiers'
 
 function slugify(value: string): string {
@@ -132,7 +133,12 @@ export default function AddBusinessPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [step, setStep] = useState(1)
   const [stepError, setStepError] = useState('')
-  const [tier, setTier] = useState<ListingTier>('basic')
+  const [tier, setTier] = useState<ListingTier>('free')
+  // Free-quota state (10 approved free listings per 90 days). The
+  // Free tier is offered only while the quota is open; while it is
+  // full the picker disables Free and the form defaults to Basic.
+  const [quotaOpen, setQuotaOpen] = useState(false)
+  const [quotaNextLabel, setQuotaNextLabel] = useState('')
   // Saved at the last step: the listing waits here until the payment
   // proof is uploaded on the payment screen below.
   const [savedBusiness, setSavedBusiness] = useState<{ id: string; name: string } | null>(null)
@@ -174,6 +180,26 @@ export default function AddBusinessPage() {
       })
     })
     return () => unsub?.()
+  }, [])
+
+  // Free quota: read once on mount. A restored draft (or the default)
+  // on Free is moved to Premium (PKR 199) when the quota is full; a paid tier
+  // from a draft is never overridden.
+  useEffect(() => {
+    let cancelled = false
+    getFreeQuota()
+      .then((q) => {
+        if (cancelled) return
+        setQuotaOpen(q.isOpen)
+        setQuotaNextLabel(q.nextResetLabel)
+        if (!q.isOpen) setTier((t) => (t === 'free' ? 'premium' : t))
+      })
+      .catch(() => {
+        // Unreadable — quota stays closed (safe default).
+      })
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -301,6 +327,19 @@ export default function AddBusinessPage() {
     }
     setIsSubmitting(true)
     try {
+      // Free listings skip payment entirely — but only while the
+      // free quota is open. Re-check live (the quota may have filled
+      // since the page loaded); the admin approve is the final guard.
+      const isFree = tier === 'free'
+      if (isFree) {
+        const q = await getFreeQuota()
+        if (!q.isOpen) {
+          toast.error(
+            `Free quota is full — next free listings open ${q.nextResetLabel}. Choose a fast-track plan to list now.`,
+          )
+          return
+        }
+      }
       const tags = form.tags
         .split(',')
         .map((t) => t.trim())
@@ -331,7 +370,7 @@ export default function AddBusinessPage() {
         ownerName: user.displayName || '',
         status: 'pending',
         tier,
-        paymentStatus: 'awaiting_payment',
+        paymentStatus: isFree ? 'free' : 'awaiting_payment',
         projects: [],
         createdAt: serverTimestamp(),
       })
@@ -339,6 +378,20 @@ export default function AddBusinessPage() {
       // owner/admin-only subcollection, never into the main document
       // (see lib/owner-contact.ts).
       await writeOwnerContact('businesses', ref.id, user.uid, user.email || '')
+      if (isFree) {
+        // No payment screen for free listings: the submission email
+        // goes out now and the owner goes straight to the dashboard.
+        await queueSubmissionEmails({
+          kind: 'business',
+          name: form.name.trim(),
+          city: form.city,
+          ownerEmail: user.email || '',
+          ownerName: user.displayName || '',
+        })
+        toast.success('Business submitted for review — free listing, no payment needed.')
+        router.push('/dashboard')
+        return
+      }
       // Saved — the payment screen follows. The submission email
       // goes out only after the payment proof is uploaded, so the
       // owner gets one confirmation for the whole submission.
@@ -412,7 +465,7 @@ export default function AddBusinessPage() {
               <Building2 className="w-8 h-8" />
             </div>
             <h1 className="text-2xl font-bold text-slate-900">Add Your Business</h1>
-            <p className="text-xs text-slate-500 mt-1">Business listing — plans from PKR 99, verified before approval</p>
+            <p className="text-xs text-slate-500 mt-1">Business listing — free to list, verified before approval</p>
             <p className="text-sm text-slate-600 mt-3 max-w-lg mx-auto">
               List your business on LocalePak so customers across Pakistan can find your phone number, address,
               opening hours and services. Fill in the details below — your listing is reviewed before it appears publicly.
@@ -748,10 +801,14 @@ export default function AddBusinessPage() {
 
                 <div className="flex gap-2.5 p-3.5 bg-emerald-50 border border-emerald-100 rounded-xl text-xs text-slate-600">
                   <Info className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>Your listing goes through a quick review; once approved, it goes live immediately. After saving, you will pay for your plan and upload a payment screenshot — approval follows payment verification.</span>
+                  <span>
+                    {tier === 'free'
+                      ? 'Your listing goes through a quick review; once approved, it goes live immediately. Free listings need no payment — approval follows review.'
+                      : 'Your listing goes through a quick review; once approved, it goes live immediately. After saving, you will pay for your fast-track plan and upload a payment screenshot — approval follows payment verification.'}
+                  </span>
                 </div>
 
-                <TierSelect value={tier} onChange={setTier} />
+                <TierSelect value={tier} onChange={setTier} freeQuotaOpen={quotaOpen} freeQuotaNextOpenLabel={quotaNextLabel} />
               </div>
             )}
 
@@ -783,7 +840,7 @@ export default function AddBusinessPage() {
                   disabled={isSubmitting}
                   className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl flex items-center gap-2 cursor-pointer transition-colors shadow-md disabled:opacity-50"
                 >
-                  {isSubmitting ? 'Saving...' : 'Save & Continue to Payment'}
+                  {isSubmitting ? 'Saving...' : tier === 'free' ? 'Submit Free Listing' : 'Save & Continue to Payment'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -809,8 +866,9 @@ export default function AddBusinessPage() {
             <div className="bg-white border border-slate-200 rounded-2xl p-5">
               <h3 className="font-bold text-slate-900 text-sm">What happens after I submit my business?</h3>
               <p className="text-sm text-slate-600 mt-1">
-                Your listing is saved, then you pay for your plan and upload a payment screenshot. Our team
-                verifies the payment and reviews the listing — once approved, it appears publicly on LocalePak.
+                Your listing is saved, then reviewed by our team — once approved, it appears publicly on LocalePak.
+                Free listings need no payment. If you chose a fast-track plan, you pay on the next step and upload
+                a payment screenshot; approval follows payment verification.
               </p>
             </div>
             <div className="bg-white border border-slate-200 rounded-2xl p-5">

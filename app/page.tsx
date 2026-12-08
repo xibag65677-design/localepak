@@ -15,8 +15,8 @@ import { BLOG_POSTS } from '@/lib/blog-data'
 import { getFeaturedBusinessCards } from '@/lib/public-listings'
 
 export const metadata: Metadata = {
-  title: "Pakistan Business Directory – Find & List Free | LocalePak",
-  description: "LocalePak is Pakistan's business directory: find local businesses across 183 cities and 24 categories, or list your business with a public profile page.",
+  title: "Online Business Directories in Pakistan | LocalePak",
+  description: "LocalePak is a free local business directory for Pakistan — find businesses in 183 cities and 24 categories, compare services and call providers directly.",
   alternates: {
     canonical: 'https://www.localepak.com/',
     types: {
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Pakistan Business Directory – Find & List Free | LocalePak",
-    description: "LocalePak is Pakistan's business directory: find local businesses across 183 cities and 24 categories, or list your business with a public profile page.",
+    title: "Online Business Directories in Pakistan | LocalePak",
+    description: "LocalePak is a free local business directory for Pakistan — find businesses in 183 cities and 24 categories, compare services and call providers directly.",
     url: 'https://www.localepak.com/',
     siteName: 'LocalePak',
     locale: 'en_PK',
@@ -33,15 +33,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Pakistan Business Directory – Find & List Free | LocalePak",
-    description: "LocalePak is Pakistan's business directory: find local businesses across 183 cities and 24 categories, or list your business with a public profile page.",
+    title: "Online Business Directories in Pakistan | LocalePak",
+    description: "LocalePak is a free local business directory for Pakistan — find businesses in 183 cities and 24 categories, compare services and call providers directly.",
   },
 }
 
 const FAQS = [
   {
     question: 'What is LocalePak?',
-    answer: 'LocalePak is a free business directory for Pakistan. It organizes local businesses and services by city and category, with guides that help you choose the right provider — and it gives business owners a public profile page that search engines can read.'
+    answer: 'LocalePak is one of Pakistan\'s free online business directories. It organizes local businesses and services by city and category, with guides that help you choose the right provider — and it gives business owners a public profile page that search engines can read.'
   },
   {
     question: 'Is LocalePak free to use?',
@@ -56,7 +56,7 @@ const FAQS = [
     answer: 'LocalePak is a modern online business directory for Pakistan — the online equivalent of the traditional yellow pages. It lists companies, suppliers and local services by city and category, with contact details so you can call or message a business directly, instead of flipping through a printed directory.'
   },
   {
-    question: 'I run a business. How can I get listed?',
+    question: 'How do I add a free business listing on LocalePak?',
     answer: 'Create a free account, then complete the Add Business form — eight short steps covering your contact details, category, city, opening hours, services and products. Our team reviews every submission, and once approved, your listing goes live immediately, and then appears on your city page, your category page and in search.'
   }
 ]
@@ -101,11 +101,11 @@ export default async function HomePage() {
               </span>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Find Local Businesses & Services Across <span className="text-emerald-700">Pakistan</span>
+                Find Businesses in <span className="text-emerald-700">Pakistan</span> — Free Local Business Directory
               </h1>
 
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
-                From Karachi to Khyber, explore Pakistan's cities and business categories, compare local services with our guides, and find exactly what you need near you.
+                From Karachi to Khyber, browse our online business directories by city and category to find exactly what you need near you — or add a free business listing for your own business.
               </p>
             </div>
 
@@ -151,6 +151,12 @@ export default async function HomePage() {
                 <Link href="/category/technology" className="hover:text-emerald-600 font-semibold">Software Houses</Link>
                 <span>•</span>
                 <Link href="/category/healthcare" className="hover:text-emerald-600 font-semibold">Healthcare</Link>
+                <span>•</span>
+                <Link href="/city/karachi/technology" className="hover:text-emerald-600 font-semibold">Software Houses in Karachi</Link>
+                <span>•</span>
+                <Link href="/city/lahore/technology" className="hover:text-emerald-600 font-semibold">Call Centers in Lahore</Link>
+                <span>•</span>
+                <Link href="/city/karachi/healthcare" className="hover:text-emerald-600 font-semibold">Pharma Companies in Karachi</Link>
                 <span>•</span>
                 <Link href="/blog" className="hover:text-emerald-600 font-bold">Business Guides &rarr;</Link>
               </div>
@@ -366,6 +372,37 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* HOW TO CHOOSE */}
+        <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-8">
+          <div className="text-center max-w-3xl mx-auto space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">How to Choose</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              How to Choose a Business on LocalePak
+            </h2>
+            <p className="text-slate-500 text-xs sm:text-sm">
+              Five quick checks before you call, visit or message — the same checks our guides use across 183 cities and 24 categories.
+            </p>
+          </div>
+
+          <ol className="space-y-4">
+            {[
+              { title: 'Match the category to the job', text: 'Search by the service and the city together — a trade in a place — instead of browsing the whole directory.' },
+              { title: 'Check the listing details', text: 'A trustworthy listing shows a real business name, a current address or service area, a reachable phone or website, and opening hours.' },
+              { title: 'Compare before you choose', text: 'Weigh services, location, hours, contact options and verification status side by side. The first result is not automatically the best.' },
+              { title: 'Verify what matters', text: 'For regulated or safety-critical work, confirm licences and qualifications with the official authority — a directory helps you discover options, it does not endorse a provider.' },
+              { title: 'Ask before you commit', text: 'Confirm what is included and excluded, the expected timeline, and the price or quote process — then contact the business directly by call or WhatsApp.' },
+            ].map((step, idx) => (
+              <li key={step.title} className="flex gap-4 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+                <span className="shrink-0 w-8 h-8 rounded-full bg-emerald-600 text-white text-sm font-extrabold flex items-center justify-center">{idx + 1}</span>
+                <div>
+                  <h3 className="font-bold text-slate-900 text-base">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mt-1">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* FOR BUSINESS OWNERS */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
           <div className="text-center max-w-3xl mx-auto space-y-2">
@@ -374,7 +411,7 @@ export default async function HomePage() {
               Put Your Business on LocalePak — Free
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm">
-              Register in minutes, complete the eight-step Add Business form, and once approved, your listing goes live immediately, and then appears on your city page, your category page and in search.
+              Register in minutes, complete the eight-step Add Business form, and once approved, your free business listing goes live immediately, and then appears on your city page, your category page and in search.
             </p>
           </div>
 

@@ -8,6 +8,15 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'A smarter way to compare software houses in Pakistan',
         paragraphs: ['Every comparison should begin with the job you need done. A firm that excels at enterprise resource planning may be a poor match for a startup’s first MVP, and an agency built around e-commerce stores may lack the controls a banking platform demands.', 'Go through each company’s service pages, case studies, technical strengths, delivery locations, security approach, and published contact details. Give more weight to demonstrated work than to awards, logo walls, or promotional adjectives.'],
         bullets: ['Keep product engineering, web and mobile development, cloud, data, AI, QA, and managed services as separate categories when you compare.', 'Weigh the delivery model, how the team communicates, time-zone overlap, who owns the project, and what support looks like after launch.', 'When judging the depth of a team, look at its live careers pages and the public profiles of its leadership.'],
+        table: {
+          headers: ['What to compare', 'What good looks like', 'How to check it'],
+          rows: [
+            ['Services and capability', 'Services that match the job you need done, not a generic list', 'Service pages, case studies and technical strengths'],
+            ['Delivery model', 'Clear ownership, communication and after-launch support', 'Delivery terms, time-zone overlap and support model'],
+            ['Team depth', 'A real team with public leadership and open roles', 'Live careers pages and public leadership profiles'],
+            ['Proof over promotion', 'Demonstrated work rather than awards or logo walls', 'Published case studies and portfolio evidence'],
+          ],
+        },
         links: [{ label: 'Browse technology businesses on LocalePak', href: '/category/technology/' }, { label: 'Explore Pakistani companies', href: '/companies' }]
       },
       {
@@ -29,9 +38,10 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         links: [{ label: 'Explore hiring companies', href: '/companies' }, { label: 'Read IT jobs in Pakistan', href: '/blog/it-jobs-in-pakistan' }]
       },
       {
-        heading: 'Choosing a software company for your project',
+        heading: 'How to Choose a Software House in Pakistan for Your Project',
         paragraphs: ['Build a shortlist of three to five firms that can point to comparable work in your industry and project type. Insist on a written scope covering delivery assumptions, milestones, ownership of code and data, the QA process, security controls, and support terms.', 'The cheapest hourly rate can easily produce the most expensive project. Factor in discovery, rework, security review, maintenance, and the cost of future changes. The right partner is the one that explains trade-offs honestly and stands behind its delivery.'],
         bullets: ['Ask exactly who will work on your project and who reviews their work at a senior level.', 'Request references or published case studies that resemble your project.', 'Settle acceptance criteria, change control, data protection, and support arrangements before development starts.'],
+        numbered: ['Shortlist three to five firms with comparable work in your industry and project type.', 'Ask exactly who will work on your project and who reviews their work at a senior level.', 'Request references or published case studies that resemble your project.', 'Insist on a written scope covering delivery, milestones, code and data ownership, QA, security and support.', 'Weigh the full cost — discovery, rework, security review and maintenance — not just the hourly rate.'],
         callout: 'Do not publish a “best software house” ranking unless the methodology, data date, inclusion criteria, and limitations are visible to readers.'
       },
       {
@@ -63,6 +73,16 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Search several sources — and verify every vacancy',
         paragraphs: ['LinkedIn, Indeed, Rozee.pk, Mustakbil, employer career pages, and official government portals each expose a different slice of the market. A vacancy reshared in a social-media post may be months old or may not lead to the employer’s real application channel.', 'Before you apply, confirm the employer’s domain, the job title, location, employment type, closing date, and documents required. Never pay a recruiter for an interview, and never send sensitive identity documents to an unverified contact.'],
         bullets: ['Government roles should be traced back to the department, commission, or official recruitment portal responsible for them.', 'Private roles should be confirmed on the employer’s own careers page or a reputable job platform.', 'Remote roles need extra checks: who the employer is, the contract, how you are paid, and the hours expected.'],
+        table: {
+          headers: ['Source', 'Best for', 'How to verify a vacancy'],
+          rows: [
+            ['LinkedIn', 'Private and professional roles', 'Confirm the employer domain and careers page'],
+            ['Indeed', 'Broad private-sector search', 'Confirm the vacancy on the employer site or a reputable platform'],
+            ['Rozee.pk', 'Pakistan-focused private roles', 'Confirm the employer, title, location and closing date'],
+            ['Mustakbil', 'Pakistan-focused private roles', 'Confirm the employer, title, location and closing date'],
+            ['Official government portals', 'Government roles', 'Trace the advert back to the department or commission responsible'],
+          ],
+        },
         links: [{ label: 'Read IT jobs in Pakistan', href: '/blog/it-jobs-in-pakistan' }]
       },
       {
@@ -78,7 +98,13 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Run your search on a weekly rhythm',
         paragraphs: ['Divide your time between finding new roles, verifying them, tailoring applications, following up, and improving one skill. Track everything in a simple spreadsheet: employer, role, source, date found, deadline, application status, and follow-up date.', 'A weekly review stops you applying twice to the same post, reveals which skills and cities are winning interviews, and leaves you with better material for interview questions.'],
-        bullets: ['Monday: scan your chosen employers and job portals.', 'Tuesday to Thursday: send tailored applications and build portfolio pieces.', 'Friday: follow up, log outcomes, and drop expired vacancies.', 'Weekend: strengthen one role-specific skill and rehearse likely interview questions.']
+        numbered: ['Monday: scan your chosen employers and job portals.', 'Tuesday to Thursday: send tailored applications and build portfolio pieces.', 'Friday: follow up, log outcomes, and drop expired vacancies.', 'Weekend: strengthen one role-specific skill and rehearse likely interview questions.']
+      },
+      {
+        heading: 'How to Choose Which Jobs to Apply For',
+        paragraphs: ['Do not apply to every vacancy you see. A short, honest filter saves hours and produces stronger applications: the role must match skills you can evidence, the employer must be verifiable, and the terms must be clear before you invest time tailoring a CV.'],
+        numbered: ['Does the role match a skill you can prove with a project, portfolio or past work?', 'Can you verify the employer on its own domain or careers page, with a named contact and a real application route?', 'Are the location, work arrangement, employment type and closing date stated — and still current?', 'Is the salary basis clear, and are the hours, notice period and reporting line ones you can accept?', 'Does the application ask only for what the employer genuinely needs — never a fee, and never sensitive identity documents for an unverified contact?'],
+        links: [{ label: 'Browse companies', href: '/companies' }, { label: 'Browse cities', href: '/cities' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -99,6 +125,14 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Entry-level remote roles worth exploring',
         paragraphs: ['Fresh graduates can realistically target junior software development, QA testing, virtual assistance, customer support, digital marketing, content work, online tutoring, design, data entry, and administrative internships. Which one suits you depends on how well you communicate, the evidence you can show, your schedule, your equipment, and your subject knowledge.', 'Remember that “remote” describes how a job is done, not what the job is. Search for the actual role first, then confirm the employer supports working remotely from Pakistan.'],
         bullets: ['Technology: React, Node.js, Python, QA, support, and junior full-stack openings.', 'Operations: virtual assistant, data entry, scheduling, research, and customer support work.', 'Education and creative fields: online tutoring, content, design, and social-media roles.'],
+        table: {
+          headers: ['Role family', 'Examples', 'What to prove'],
+          rows: [
+            ['Technology', 'Junior software development, QA testing, junior full-stack', 'Projects, code and a working portfolio'],
+            ['Operations', 'Virtual assistance, data entry, scheduling, research, customer support', 'Reliability, communication and organised work'],
+            ['Education and creative', 'Online tutoring, content work, design, social media', 'Finished examples: a lesson, a post, a design'],
+          ],
+        },
         links: [{ label: 'Read IT jobs in Pakistan', href: '/blog/it-jobs-in-pakistan' }]
       },
       {
@@ -120,7 +154,13 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Interview and onboarding: a remote checklist',
         paragraphs: ['Ahead of the interview, test your camera, microphone, connection, and a quiet corner to work from. Prepare questions about deliverables, meetings, time zones, tools, probation, payment, leave, confidentiality, and equipment.', 'Once an offer arrives, read the written terms before doing any work, and keep copies of the advert, your correspondence, the contract, invoices, and payment records.'],
-        bullets: ['Ask what good performance looks like at 30, 60, and 90 days.', 'Confirm whether you are an employee, contractor, intern, or project-based hire.', 'Confirm who owns the work you produce and how personal or client data must be handled.']
+        numbered: ['Ask what good performance looks like at 30, 60, and 90 days.', 'Confirm whether you are an employee, contractor, intern, or project-based hire.', 'Confirm who owns the work you produce and how personal or client data must be handled.']
+      },
+      {
+        heading: 'How to Choose a Remote Role',
+        paragraphs: ['Start from the role, not the word “remote”: the job itself must fit your skills, and only then should you confirm the employer supports working remotely from Pakistan. A genuine remote offer survives the same checks as any other job — a verifiable employer, a written contract, clear pay terms and a real application route.'],
+        numbered: ['Pick a role family you can evidence — technology, operations, education or creative work — and search for that role first.', 'Verify the employer on its official domain and careers page before you share personal information.', 'Confirm the contract, pay currency and schedule, working hours and time zone in writing.', 'Walk away from any employer demanding fees for training, equipment, certificates or “guaranteed” placement.', 'Check the equipment you need — a laptop, dependable internet and a quiet workspace — against what the employer actually requires.'],
+        links: [{ label: 'Explore Pakistani companies', href: '/companies' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -145,6 +185,14 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Accountant jobs across Pakistan’s major cities',
         paragraphs: ['Karachi offers the widest employer mix, spanning banking, trade, manufacturing, logistics, and corporate services. Lahore shows heavy demand from services, manufacturing, education, retail, real estate, and agencies, while Islamabad and Rawalpindi add government, development-sector, technology, education, and service employers.', 'Treat the city filter as a first pass, then weigh the commute, exact office location, hybrid policy, shift pattern, and notice period. The headline city is a starting point — the employer’s actual work location is what counts.'],
+        table: {
+          headers: ['City', 'Employer mix', 'What to weigh'],
+          rows: [
+            ['Karachi', 'Banking, trade, manufacturing, logistics and corporate services', 'Widest employer mix; check the exact office location and commute'],
+            ['Lahore', 'Services, manufacturing, education, retail, real estate and agencies', 'Strong services demand; check systems named in the advert'],
+            ['Islamabad and Rawalpindi', 'Government, development sector, technology, education and services', 'Government and development employers; check hybrid policy and shift pattern'],
+          ],
+        },
         links: [{ label: 'Browse LocalePak cities', href: '/cities' }, { label: 'Find hiring companies', href: '/companies' }]
       },
       {
@@ -161,6 +209,12 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Application checklist for finance candidates',
         paragraphs: ['Open your CV with the role you want, then cover education, qualification status, accounting software, Excel ability, reporting experience, and responsibilities you can quantify. Log each application — date, employer, source, follow-up — in one place.', 'Rehearse interview staples: bank reconciliation, accruals, depreciation, inventory, tax documentation, internal controls, Excel, and how you track down a discrepancy.'],
         bullets: ['Send only the documents the employer actually requests.', 'Apply through official channels whenever they exist.', 'Check the vacancy is still live before investing hours in a tailored application.']
+      },
+      {
+        heading: 'How to Choose an Accounting Role',
+        paragraphs: ['“Accountant” covers several distinct jobs, so choose by duties and systems rather than by title alone. A modestly titled role with structured supervision and exposure to several systems can be worth more over a career than a grand title with no one to learn from.'],
+        numbered: ['Work out whether the post is really finance, accounting, audit, tax, or a blended administration role.', 'Read the duties and the systems named in the advert — a small business may fold several functions into one post.', 'Confirm the reporting line, team size, hours, month-end pressure, salary basis, benefits and location.', 'Ask about training or qualification support before you accept.', 'Match your CV to the specific vacancy: name the systems you use and quantify your experience.'],
+        links: [{ label: 'Browse LocalePak cities', href: '/cities' }, { label: 'Find hiring companies', href: '/companies' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -190,7 +244,18 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Signs that a local listing can be trusted',
         paragraphs: ['A trustworthy listing carries a genuine business name, a current address or service area, a phone number or website, opening hours where they are known, a clear list of services, and an honest statement of its verification status. Reviews must come from real customer activity — never written to pad out an empty profile.', 'For regulated or safety-critical work, check licences, qualifications, and official registration yourself. A directory helps you discover options; it does not endorse a provider, and its information is no substitute for expert advice.'],
-        bullets: ['Keep name, address, and phone details identical everywhere they appear.', 'Where the data exists, show when a listing was last checked or claimed.', 'Keep verified business details visibly separate from unverified user-submitted information.']
+        bullets: ['Keep name, address, and phone details identical everywhere they appear.', 'Where the data exists, show when a listing was last checked or claimed.', 'Keep verified business details visibly separate from unverified user-submitted information.'],
+        table: {
+          headers: ['Trust signal', 'What to look for'],
+          rows: [
+            ['Business name', 'A genuine business name, not keyword-stuffed'],
+            ['Address or service area', 'A current address or an honestly stated service area'],
+            ['Contact route', 'A phone number or website you can actually reach'],
+            ['Opening hours', 'Hours where they are known, kept up to date'],
+            ['Services', 'A clear list of the services genuinely offered'],
+            ['Verification status', 'An honest statement of what the directory has verified'],
+          ],
+        },
       },
       {
         heading: 'City clusters that deserve careful building',
@@ -207,6 +272,12 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         paragraphs: ['Discovery is only step one — whether you are hiring a doctor, a lawyer, an accountant, a developer, a tutor or a tradesperson, run the same verification pass before you commit. A profile earns trust when it shows the person\u2019s role, specialisation, service area, public contact route, relevant experience, and supporting evidence — and regulated professionals should still be confirmed with the responsible authority, because a directory badge means only what the platform\u2019s verification policy says it means.'],
         bullets: ['Identity: the profile uses the person\u2019s real professional name and a current photo or business identity where one is published.', 'Specialisation: the services listed match the exact outcome you need, not a long generic menu.', 'Credentials: education, certifications, licences or professional-body membership are stated where the field requires them — and can be checked with the issuing authority.', 'Contact route: a public, professional way to reach them, with a clear city or service area.', 'Evidence: published work, an official organisation page, or references you can inspect before deciding.', 'Before you hire, ask: what is included and excluded, what is the expected timeline, what evidence can you review first, and what privacy or confidentiality terms apply?'],
         links: [{ label: 'Read LocalePak verification policy', href: '/verification-policy' }]
+      },
+      {
+        heading: 'How to Choose a Local Service Provider',
+        paragraphs: ['Discovery is only step one. Run the same verification pass before you commit, whether you are hiring a doctor, a lawyer, an accountant, a developer, a tutor or a tradesperson — and for regulated or safety-critical work, check licences and qualifications with the official authority yourself.'],
+        numbered: ['Search with the service, the city and your neighbourhood, then compare the listings that match.', 'Check the trust signals: real name, current address or service area, reachable phone or website, hours and a clear service list.', 'Confirm the specialisation matches the exact outcome you need, not a long generic menu.', 'Ask what is included and excluded, the expected timeline, what evidence you can review first, and the privacy terms.', 'For regulated work, verify credentials with the issuing authority — a directory badge means only what the platform verification policy says it means.'],
+        links: [{ label: 'Read LocalePak verification policy', href: '/verification-policy' }, { label: 'Search local businesses', href: '/search' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -237,12 +308,28 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Signals you can verify for yourself',
         paragraphs: ['A working website, a product that is actually available, an active careers page, a named team, public customer information, and company registration or regulatory context are all signals a reader can check. None of them, on its own, amounts to a full financial or investment assessment.', 'Where a company handles payments, health information, education records, or personal data, the article should point readers to the relevant safeguards and encourage them to verify the service independently.'],
-        bullets: ['Operating product or service with a clear target customer.', 'Current website and contact route.', 'Named leadership or team pages where publicly available.', 'Active careers or company updates.', 'Independent reporting or ecosystem references that can be checked.']
+        bullets: ['Operating product or service with a clear target customer.', 'Current website and contact route.', 'Named leadership or team pages where publicly available.', 'Active careers or company updates.', 'Independent reporting or ecosystem references that can be checked.'],
+        table: {
+          headers: ['Signal you can verify', 'How to check it'],
+          rows: [
+            ['Operating product or service', 'A working website with a clear target customer'],
+            ['Current website and contact route', 'A live site and a working way to reach the company'],
+            ['Named leadership or team', 'Team pages where publicly available'],
+            ['Active careers or company updates', 'A current careers page or recent company activity'],
+            ['Independent reporting', 'Ecosystem references that can be checked'],
+          ],
+        },
       },
       {
         heading: 'How startups generate jobs and careers',
         paragraphs: ['Startup hiring stretches across engineering, product, design, sales, customer success, operations, finance, and growth. A good company guide doubles as a career resource when it connects each sector to the skills, job families, and professional profiles behind it.', 'Candidates should look past the brand and weigh role scope, claims about runway, compensation structure, learning opportunities, and written employment terms.'],
         links: [{ label: 'Explore companies', href: '/companies' }]
+      },
+      {
+        heading: 'How to Choose Which Startups to Follow or Join',
+        paragraphs: ['“Best” might mean the most visible, the fastest growing, the best funded, the most innovative, or simply the most useful within one sector — so state your own criteria before you name names. A responsible shortlist separates startups by sector and business model, and checks operating signals rather than old funding headlines.'],
+        numbered: ['Pick a sector first — fintech, logistics, e-commerce, health, education, SaaS or agriculture — because each has different regulation, capital needs and hiring patterns.', 'Check the operating signals in the table above: a live product, a current website, a named team and active hiring.', 'Rely on official company websites, product pages, careers pages and reputable ecosystem datasets — not search popularity alone.', 'For a job, weigh role scope, compensation structure, learning opportunities and written employment terms, not just the brand.', 'Never treat funding, valuation or user counts as fact without a primary announcement or high-authority source, dated.'],
+        links: [{ label: 'Explore LocalePak companies', href: '/companies' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -272,12 +359,27 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Comparing a Lahore business before you choose',
         paragraphs: ['Compare what actually drives the decision: how well the services match, location, opening hours, contact options, the price or quote process, photos, website, customer feedback, and verification status. For regulated services, confirm the licence or qualification outside the directory too.', 'The first result is not automatically the best business. A good guide teaches the reader which evidence matters for the category they are looking at.'],
-        bullets: ['Restaurants: cuisine, area, hours, menu, reservations, and dietary options.', 'Clinics and hospitals: specialty, appointment process, location, and official credentials.', 'Software and agencies: services, industry experience, portfolio, support, and hiring activity.', 'Home services: service area, response time, availability, and transparent quote process.']
+        bullets: ['Restaurants: cuisine, area, hours, menu, reservations, and dietary options.', 'Clinics and hospitals: specialty, appointment process, location, and official credentials.', 'Software and agencies: services, industry experience, portfolio, support, and hiring activity.', 'Home services: service area, response time, availability, and transparent quote process.'],
+        table: {
+          headers: ['Category', 'What to compare before you choose'],
+          rows: [
+            ['Restaurants', 'Cuisine, area, hours, menu, reservations and dietary options'],
+            ['Clinics and hospitals', 'Specialty, appointment process, location and official credentials'],
+            ['Software and agencies', 'Services, industry experience, portfolio, support and hiring activity'],
+            ['Home services', 'Service area, response time, availability and transparent quote process'],
+          ],
+        },
       },
       {
         heading: 'Improving your Lahore business listing',
         paragraphs: ['A complete listing starts with the correct category, the exact business name, an accurate address, a public phone number or website, opening hours, the services offered, and a concise description. Owners should keep that core information the same across their important online profiles.', 'Do not bolt unrelated city names onto a listing or repeat keywords unnaturally. Specific, honest service language works better for customers and for search engines alike.'],
         links: [{ label: 'Add a Lahore business', href: '/add-business' }, { label: 'Read free listing guidance', href: '/blog/how-to-list-business-free-localepak-guide' }, { label: 'Read local SEO guidance', href: '/blog/local-seo-pakistan-businesses-google-ranking' }]
+      },
+      {
+        heading: 'How to Choose a Business in Lahore',
+        paragraphs: ['The first result is not automatically the best business. Compare what actually drives the decision for your category — and only attach an area to a listing when the connection is real, such as a verified address or a clearly stated service area.'],
+        numbered: ['Search by category, city and area — “software companies in Lahore”, “restaurants in Lahore” — not by the city alone.', 'Compare services match, location, opening hours, contact options, price or quote process, photos, website, customer feedback and verification status.', 'For regulated services, confirm the licence or qualification outside the directory too.', 'Check the address, map, phone, website and hours side by side with nearby alternatives.', 'If the business is yours, keep one accurate listing per genuine location — never bolt unrelated city names onto it.'],
+        links: [{ label: 'Browse Lahore city page', href: '/city/lahore' }, { label: 'Search by location', href: '/search' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -302,7 +404,16 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Skills Lahore employers keep asking for',
         paragraphs: ['Scan current public listings and the same themes recur: SEO, social media, paid advertising, content, email, analytics, e-commerce operations, and creative production. Pick one primary skill and build supporting skills around it, instead of presenting a shapeless inventory of every tool you have ever opened.', 'A convincing portfolio might hold a content brief, a technical audit, a local listing improvement, a campaign analysis, an email sequence, a product-page optimisation, or a social-media content system. Never publish client data or claim results you were not given permission to share.'],
-        bullets: ['SEO: keyword research, on-page structure, internal linking, technical basics, and reporting.', 'Paid media: campaign setup, audience definitions, creative testing, tracking, and budget controls.', 'Content: research, editorial planning, writing, editing, distribution, and measurement.', 'E-commerce: product research, listings, merchandising, marketplace operations, and conversion analysis.']
+        bullets: ['SEO: keyword research, on-page structure, internal linking, technical basics, and reporting.', 'Paid media: campaign setup, audience definitions, creative testing, tracking, and budget controls.', 'Content: research, editorial planning, writing, editing, distribution, and measurement.', 'E-commerce: product research, listings, merchandising, marketplace operations, and conversion analysis.'],
+        table: {
+          headers: ['Skill area', 'What it covers'],
+          rows: [
+            ['SEO', 'Keyword research, on-page structure, internal linking, technical basics and reporting'],
+            ['Paid media', 'Campaign setup, audience definitions, creative testing, tracking and budget controls'],
+            ['Content', 'Research, editorial planning, writing, editing, distribution and measurement'],
+            ['E-commerce', 'Product research, listings, merchandising, marketplace operations and conversion analysis'],
+          ],
+        },
       },
       {
         heading: 'Reading a digital marketing vacancy properly',
@@ -313,6 +424,12 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Building a portfolio with a Lahore flavour',
         paragraphs: ['Make things that show local judgement: a service-page brief for a Lahore business, an internal-linking plan built around category-and-city pages, a Google Business Profile audit framework, a local content calendar, or a campaign measurement plan. For each piece, explain the audience, your hypothesis, how you executed it, and what you would measure.', 'A strong portfolio reveals how you think. It never needs to dress up a practice project as a paid client result.'],
         bullets: ['Show the original problem and your proposed solution.', 'Include examples of research, copy, structure, and measurement.', 'Explain limitations and what data you would need before making a final recommendation.']
+      },
+      {
+        heading: 'How to Choose Your First Digital Marketing Skill',
+        paragraphs: ['Pick one primary skill and build supporting skills around it, instead of presenting a shapeless inventory of every tool you have ever opened. Let the job family you want decide: SEO and content, paid media, analytics, social, email, or e-commerce.'],
+        numbered: ['Choose the job family first — SEO, paid media, content, social, email or e-commerce — and learn its core skill deeply.', 'Build a portfolio piece that shows local judgement: a service-page brief, a technical audit, a Google Business Profile audit framework or a campaign measurement plan.', 'For each piece, explain the audience, your hypothesis, how you executed it, and what you would measure.', 'Read each vacancy closely: work out whether the employer wants strategy, execution, client communication, sales — or all four.', 'Be careful with roles promising unrealistic income, or asking for “assessment work” that is really a full unpaid campaign.'],
+        links: [{ label: 'Browse companies hiring in Lahore', href: '/companies' }]
       },
       {
         heading: 'Frequently asked questions',
@@ -335,6 +452,16 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       },
       {
         heading: 'Writing a biography people can trust',
+        table: {
+          headers: ['Profile element', 'What to include'],
+          rows: [
+            ['Professional title', 'The title clients and employers actually type into search'],
+            ['Category and specialisations', 'One primary category and only a few specialisations you can genuinely back up'],
+            ['City or service area', 'Where you work and the area you serve'],
+            ['Services and evidence', 'The problems you solve, who you serve, and evidence a visitor can inspect'],
+            ['Public contact route', 'A professional email, website, portfolio or organisation link'],
+          ],
+        },
         paragraphs: ['A strong biography covers the problems you solve, the people or organisations you serve, your city or service area, the methods or tools you rely on, and the evidence a visitor can inspect. Keep every claim specific enough to be checked.', 'Do not lift a generic biography from another website. If you draft with AI assistance, verify every factual claim, disclose the process where readers would reasonably expect it, and make sure the final text describes your real experience.'],
         bullets: ['Start with specialization and audience.', 'Add selected experience, services, and qualifications.', 'Use plain language and avoid unsupported superlatives.', 'Include a public website, portfolio, or organization link when available.']
       },
@@ -354,6 +481,12 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         bullets: ['Use a professional email or official contact form where possible.', 'Check every external link periodically.', 'Keep service areas and working hours accurate.', 'Request corrections through the platform when information is wrong.']
       },
       {
+        heading: 'How to Choose What to Put on Your Profile',
+        paragraphs: ['A focused profile is easier to understand and far less likely to be mistaken for unrelated services. Choose what to publish by what a client or employer needs to decide — and keep private home addresses, personal phone numbers, family details, identity numbers and private social accounts off the profile.'],
+        numbered: ['Lead with the title clients and employers actually type into search — concrete, not “professional services expert”.', 'Choose one primary category and a few specialisations you can genuinely back up.', 'State your city or service area, and the methods or tools you rely on.', 'Add credentials only where the field requires them and the details are accurate — and only when you are comfortable publishing them.', 'Link the profile to your organisation, city, services and current vacancies where that relationship is public and current.', 'Revisit the profile whenever your employer, city, services, availability or credentials change.'],
+        links: [{ label: 'Explore categories', href: '/categories' }, { label: 'Read verification policy', href: '/verification-policy' }]
+      },
+      {
         heading: 'Frequently asked questions',
         paragraphs: ['What should a professional profile include? Your name, professional title, category, specialisation, city or service area, services, experience, credentials where relevant, a public contact route, and accurate links.', 'Can I list remote services? Yes — explain the remote service area and how clients or employers can reach you.', 'Should I add every social-media link? Only accounts that are intended for public professional use and are kept current.', 'Does a profile guarantee hiring or client quality? No. It supports discovery; users and employers should evaluate fit independently.']
       }
@@ -370,17 +503,29 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Gather the essential business details first',
         paragraphs: ['Before you create anything, assemble the exact public business name, the address or service area, phone, website, email, opening hours, categories, services, and a short description. Wherever you reasonably can, this should line up with the business’s other important public profiles.', 'Branches deserve separate listings only when they are genuine, independently useful locations. Duplicating one location across a string of city pages just to chase keywords helps no one.'],
         bullets: ['Use the real business name rather than adding keywords or city names that are not part of the brand.', 'Use a current public phone or website that a customer can reach.', 'Describe actual services, products, and operating areas.'],
+        numbered: ['Assemble the exact public business name, address or service area, phone, website, email, opening hours, categories, services and a short description.', 'Check the details line up with the business’s other important public profiles.', 'Pick the most specific category for the primary service — restaurants in food, software houses in technology, clinics in healthcare.', 'State the service area honestly if you serve customers at their location rather than from an office.', 'Add services, products, website and social links, a Google Maps link and a clear logo or shop photo where you have them.'],
         links: [{ label: 'Add a business on LocalePak', href: '/add-business' }, { label: 'Browse categories', href: '/categories' }, { label: 'Search businesses', href: '/search' }]
       },
       {
-        heading: 'Pick the category and location with care',
+        heading: 'How to Choose the Right Category and City in Pakistan',
         paragraphs: ['Category and location decide who finds you — they are not decoration. Restaurants belong in food categories, software houses in technology, clinics in healthcare. When a business offers several services, anchor it to the primary category and describe the rest plainly.', 'If you serve customers at their location rather than from an office, say so honestly: state the service area accurately instead of implying a storefront that does not exist.'],
         links: [{ label: 'Browse cities', href: '/cities' }, { label: 'Explore city pages', href: '/city/lahore' }, { label: 'Read local SEO guide', href: '/blog/local-seo-pakistan-businesses-google-ranking' }]
       },
       {
         heading: 'Write a description and service list that help',
         paragraphs: ['A good description answers four questions fast: what the business does, who it serves, where it operates, and what the customer should do next. It should be specific enough that the listing could not belong to any other business in the category.', 'Use the service names customers themselves use, without repeating one keyword until the text reads unnaturally. Where it is accurate, add practical details such as appointment requirements, delivery coverage, languages spoken, or how bookings are taken.'],
-        bullets: ['Explain the primary service in the first sentence.', 'Use short service bullets where the platform supports them.', 'Mention neighborhood or city naturally only when it is relevant.', 'Avoid unsupported “number one,” “best,” or guaranteed-result claims.']
+        bullets: ['Explain the primary service in the first sentence.', 'Use short service bullets where the platform supports them.', 'Mention neighborhood or city naturally only when it is relevant.', 'Avoid unsupported “number one,” “best,” or guaranteed-result claims.'],
+        table: {
+          headers: ['Listing field', 'What good looks like'],
+          rows: [
+            ['Business name', 'The real business name, without added keywords or city names'],
+            ['Contact details', 'A current public phone or website a customer can reach'],
+            ['Category and city', 'The most specific category and the city you genuinely serve'],
+            ['Description', 'What the business does, who it serves, where it operates, what to do next'],
+            ['Services', 'Service names customers themselves use, in short bullets'],
+            ['Hours', 'Opening hours kept accurate, including seasonal and holiday changes'],
+          ],
+        },
       },
       {
         heading: 'Earn trust without manufacturing reviews',
@@ -415,7 +560,17 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Category searches with high intent',
         paragraphs: ['Technology candidates search by stack and discipline — frontend, backend, full-stack, QA, data, cloud, cybersecurity. Other reliably strong categories include accounting, sales, customer support, digital marketing, education, healthcare, administration, logistics, and the skilled trades.', 'File each job under the category that matches the actual role. A digital marketing vacancy does not belong under technology merely because it uses online tools, and a teaching post should not be buried under general services.'],
         bullets: ['Technology and IT: software, web, mobile, QA, data, cloud, and support.', 'Finance and banking: accountant, audit, tax, payroll, and finance roles.', 'Education: teacher, lecturer, tutor, admissions, and academic coordination.', 'Customer service and BPO: call-center, chat support, customer success, and operations.', 'Skilled and local roles: driver, technician, electrician, mechanic, and field service.'],
-        links: [{ label: 'Read IT jobs guide', href: '/blog/it-jobs-in-pakistan' }, { label: 'Read Pakistan jobs guide', href: '/blog/jobs-in-pakistan' }]
+        table: {
+          headers: ['Category', 'Roles to search'],
+          rows: [
+            ['Technology and IT', 'Frontend, backend, full-stack, QA, data, cloud, cybersecurity'],
+            ['Finance and banking', 'Accountant, audit, tax, payroll and finance roles'],
+            ['Education', 'Teacher, lecturer, tutor, admissions and academic coordination'],
+            ['Customer service and BPO', 'Call-center, chat support, customer success and operations'],
+            ['Skilled and local roles', 'Driver, technician, electrician, mechanic and field service'],
+          ],
+        },
+        links: [{ label: 'Read IT jobs guide', href: '/blog/it-jobs-in-pakistan' }, { label: 'Read Pakistan jobs guide', href: '/blog/how-to-find-jobs-in-pakistan-2026' }]
       },
       {
         heading: 'City hubs — and the remote alternative',
@@ -433,6 +588,12 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         links: [{ label: 'Browse companies', href: '/companies' }]
       },
       {
+        heading: 'How to Choose a City-and-Category Search',
+        paragraphs: ['A query that pairs a city with a category says far more about intent than a generic jobs search — but only when the pairing matches real inventory. When a city-and-category pairing has thin inventory, link onward to the wider city or category hub and say so openly.'],
+        numbered: ['Start from the role and the city together — “software engineer jobs Lahore”, “accountant jobs Karachi”, “teacher jobs Islamabad”.', 'File each job under the category that matches the actual role, not the tools it uses.', 'Confirm the exact office location, the commute, the shift and the remote or hybrid terms.', 'Check whether the salary is monthly, annual, gross, or “based on experience”, and record the source date.', 'Remove expired vacancies from your shortlist, and verify the employer before you apply.'],
+        links: [{ label: 'Browse cities', href: '/cities' }, { label: 'Browse companies', href: '/companies' }]
+      },
+      {
         heading: 'Frequently asked questions',
         paragraphs: ['Which city has the most jobs in Pakistan? It shifts with the sector and the hiring cycle. Karachi, Lahore, Islamabad, and Rawalpindi are the usual hubs, but search for the role and industry you actually want.', 'How do I search jobs by category? Combine category, role, city, and experience level, then verify the employer and the way to apply.', 'Should expired jobs remain indexed? No — expired vacancies should leave active feeds and be handled under a clear expiry and redirect/noindex policy.', 'Can a job page rank without a current vacancy? It should not pose as a live opportunity when no real job exists; use a guide or archive treatment instead.']
       }
@@ -447,9 +608,17 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
     intro: 'Registering a company in Pakistan is a sequence, not a single form: choose the right structure, reserve the name with the Securities and Exchange Commission of Pakistan (SECP), file for incorporation, take the company\u2019s NTN from the Federal Board of Revenue (FBR), and only then open the bank account and the registrations your trade actually needs. This guide walks through each step in order, with the documents to prepare and the fee ranges that published registration guides cite — always confirm the live figures on SECP\u2019s own fee schedule before you pay.',
     sections: [
       {
-        heading: 'First, decide which structure actually fits',
+        heading: 'How to Choose a Company Structure in Pakistan',
         paragraphs: ['The three routes most founders in Pakistan choose between are a sole proprietorship, an SMC-Private company, and a Private Limited company — and they are not interchangeable. A sole proprietorship is not an SECP company at all: you register yourself with FBR for tax and trade under your own name, which is simple and cheap, but the business has no separate legal identity, so its debts and liabilities are personally yours.', 'An SMC-Private (single-member company) gives one founder a separate legal identity with one director. A Private Limited company needs at least two directors and suits co-founded businesses, anyone planning to bring in investors, and anyone whose clients — banks, platforms, larger companies — expect a registered company on the contract.'],
-        bullets: ['Sole proprietor: fastest start, no SECP step, no separate legal identity, personal liability.', 'SMC-Private: one founder, separate legal identity, annual SECP filings apply.', 'Private Limited: two or more directors, easiest structure for partners, investors and tenders.', 'Whichever you choose, the tax registration (NTN) step in this guide still applies.']
+        bullets: ['Sole proprietor: fastest start, no SECP step, no separate legal identity, personal liability.', 'SMC-Private: one founder, separate legal identity, annual SECP filings apply.', 'Private Limited: two or more directors, easiest structure for partners, investors and tenders.', 'Whichever you choose, the tax registration (NTN) step in this guide still applies.'],
+        table: {
+          headers: ['Structure', 'Directors', 'Separate legal identity', 'Best for'],
+          rows: [
+            ['Sole proprietorship', 'You, trading under your own name', 'No — debts and liabilities are personally yours', 'Fastest, cheapest start; no SECP step'],
+            ['SMC-Private', 'One director', 'Yes', 'A single founder who wants a separate legal identity'],
+            ['Private Limited', 'At least two directors', 'Yes', 'Co-founded businesses, future investors, and clients that expect a registered company'],
+          ],
+        },
       },
       {
         heading: 'Step 1: Reserve the company name with SECP',
@@ -497,7 +666,16 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
     sections: [
       {
         heading: 'NTN and \u201cfiler\u201d are two different things',
-        paragraphs: ['For an individual, your National Tax Number is your CNIC number — registration links that CNIC to a taxpayer profile in IRIS. Registration alone does not make you a filer. Filer status comes from submitting your annual income tax return by the deadline FBR notifies; FBR then places you on the Active Taxpayer List (ATL), which is the list banks, vehicle registration authorities and withholding agents check.', 'That distinction explains the two most common surprises: someone can hold an NTN for years and still be a non-filer, and a filer who misses one year\u2019s return falls off the ATL until the return is filed.']
+        paragraphs: ['For an individual, your National Tax Number is your CNIC number — registration links that CNIC to a taxpayer profile in IRIS. Registration alone does not make you a filer. Filer status comes from submitting your annual income tax return by the deadline FBR notifies; FBR then places you on the Active Taxpayer List (ATL), which is the list banks, vehicle registration authorities and withholding agents check.', 'That distinction explains the two most common surprises: someone can hold an NTN for years and still be a non-filer, and a filer who misses one year\u2019s return falls off the ATL until the return is filed.'],
+        table: {
+          headers: ['', 'NTN', 'Filer status'],
+          rows: [
+            ['What it is', 'Registration with FBR — for an individual, your CNIC number linked to a taxpayer profile in IRIS', 'Your name on the Active Taxpayer List (ATL)'],
+            ['How you get it', 'Register in IRIS (Form 181) with CNIC, mobile and email', 'File your annual income tax return by the deadline FBR notifies'],
+            ['How to confirm it', 'Registration certificate available inside your IRIS account', 'Search by CNIC on the FBR ATL check, or text your CNIC to 9966'],
+            ['Common mistake', 'Believing registration alone makes you a filer', 'Leaving the return as a draft, or paying the PSID but never pressing submit'],
+          ],
+        },
       },
       {
         heading: 'Before you start: what IRIS asks for',
@@ -508,7 +686,7 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Step-by-step: registering on FBR IRIS',
         paragraphs: ['Open the IRIS portal and choose the option for registration of an unregistered person. Enter your CNIC, mobile number and email; IRIS sends verification codes to both — enter them to set your password and PIN, and store both safely, because every future interaction with FBR runs through this account.', 'Log in and complete the registration form (Form 181 — the registration form filed voluntarily). Fill the particulars exactly as they should appear on your tax record: personal details, contact and address, and your income sources — salary, business, profession/freelance, or other — with the start date that applies. Review before submitting: the RTO (tax office) assigned to you is derived from these particulars, and corrections later are slower than care now. On submission, your registration is confirmed in IRIS and the registration certificate is available inside the account.'],
-        bullets: ['Use \u201cRegistration for Unregistered Person\u201d on the IRIS home page — not a new account per family member on one CNIC.', 'Enter verification codes promptly; expired codes are a common reason registrations appear \u201cstuck.\u201d', 'In Form 181, declare every genuine income source; you can add sources later, but accuracy now prevents notices.', 'Download and keep the registration certificate and your IRIS login details somewhere safe.']
+        numbered: ['Use “Registration for Unregistered Person” on the IRIS home page — not a new account per family member on one CNIC.', 'Enter verification codes promptly; expired codes are a common reason registrations appear \u201cstuck.\u201d', 'In Form 181, declare every genuine income source; you can add sources later, but accuracy now prevents notices.', 'Download and keep the registration certificate and your IRIS login details somewhere safe.']
       },
       {
         heading: 'Salaried, freelancer and business cases',
@@ -564,6 +742,7 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         heading: 'Step 3: Work through the eight wizard steps',
         paragraphs: ['The wizard splits the listing into eight short steps, and a progress bar shows where you are. Step 1, Basic Info, takes the business name, business email, business phone and WhatsApp number. Step 2, Categories, asks for a main category and an optional secondary one — pick the category a customer would search for, because category plus city is how people browse the directory. Step 3, Location, takes your city, complete address, area or locality, and an optional Google Maps link.', 'Step 4 covers Business Hours, day by day. Steps 5 and 6 — Services and Products — are optional, but they are worth the two minutes: a services list written in the words customers use (“Home Delivery”, “AC Installation”, “24/7 Emergency Service”) is what your listing is matched against, and products can carry prices where that helps buyers. Step 7, Online Presence, takes your website, Facebook page, Instagram and YouTube links. Step 8, Description & Publish, is where you write the description and add tags — describe what you actually do, who you serve and where, in plain language. Keyword-stuffed descriptions and claims you cannot support are the most common reason a listing needs corrections at review.'],
         bullets: ['Main category = the trade customers search for; secondary only if it genuinely applies.', 'Services in customer language, not internal jargon.', 'Description: what you do, who it is for, where you operate — no invented awards, rankings or guarantees.'],
+        numbered: ['Step 1, Basic Info: business name, business email, business phone and WhatsApp number.', 'Step 2, Categories: a main category and an optional secondary one — pick the category a customer would search for.', 'Step 3, Location: city, complete address, area or locality, and an optional Google Maps link.', 'Step 4, Business Hours: day by day, including weekly off-days.', 'Steps 5 and 6, Services and Products (optional): a services list in customer language; products can carry prices where that helps buyers.', 'Step 7, Online Presence: website, Facebook page, Instagram and YouTube links.', 'Step 8, Description & Publish: describe what you actually do, who you serve and where — then submit for review.'],
         links: [{ label: 'Start the Add Business wizard', href: '/add-business' }, { label: 'See how businesses are organised', href: '/businesses' }]
       },
       {
@@ -578,6 +757,14 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'Featured and Verified upgrades — how they honestly work',
         paragraphs: ['The free listing is the standard listing, and nothing in this guide requires paying anything. LocalePak also offers two optional upgrades, requested from your dashboard on each listing: a Featured Listing and a Verified Badge. To request one, choose the upgrade on the listing, contact the team for payment details, then upload your payment screenshot (an image file, up to 5MB) from the same dashboard panel. An admin verifies the payment proof, and the upgrade is recorded on your listing.', 'Two honest limits are worth stating plainly. First, Featured placement and the Verified Badge are being rolled out, so an approved upgrade is recorded on your listing now and displayed as each feature goes live — you are reserving the upgrade, not buying an instantly different page in every case. Second, an upgrade changes how your listing is presented on LocalePak itself; it is not a Google ranking and no listing — free or upgraded — can promise you one. What actually earns enquiries is a complete, accurate listing with reachable contact details.'],
+        table: {
+          headers: ['Listing', 'Cost', 'What you get'],
+          rows: [
+            ['Free listing', 'Free — registering and publishing costs nothing', 'A public listing on your own page, in the businesses index, and on your category and city pages once approved'],
+            ['Featured Listing', 'Optional paid upgrade, requested from your dashboard', 'Featured placement on LocalePak, recorded on your listing and displayed as the feature goes live'],
+            ['Verified Badge', 'Optional paid upgrade, requested from your dashboard', 'A Verified Badge on your listing once payment proof is verified by an admin'],
+          ],
+        },
         callout: 'If anyone contacts you claiming to sell a LocalePak ranking, a review package or a guaranteed position on Google, that is not how this directory works — upgrades are only ever requested from inside your own dashboard.',
         links: [{ label: 'See the Advertise page', href: '/advertise-with-us' }, { label: 'Read the verification policy', href: '/verification-policy' }]
       },
@@ -598,6 +785,14 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       {
         heading: 'How local results are actually chosen',
         paragraphs: ['Google weighs three things for a local search: relevance (does this business match what was searched?), distance (how close is it to the searcher?), and prominence (how established and well-regarded does it look across the web?). You cannot move your shop closer to the searcher, but relevance and prominence are built from information you publish — your profile categories and services, your website and directory listings, and what customers say in reviews.', 'Notice the shape of real queries: they pair a service with a place. “Plumber in Gulberg”, “dentist near me”, “solar installer Faisalabad” — local search is city-by-category behaviour. Everything below is about becoming the clear, consistent answer to that pairing in the places you genuinely serve.'],
+        table: {
+          headers: ['Ranking factor', 'What Google weighs', 'What you control'],
+          rows: [
+            ['Relevance', 'Does this business match what was searched?', 'Profile categories, services in customer language, website and directory listings'],
+            ['Distance', 'How close is it to the searcher?', 'A real address, or an honestly stated service area for service-area businesses'],
+            ['Prominence', 'How established and well-regarded does it look across the web?', 'Consistent name, address and phone everywhere; real reviews; complete listings'],
+          ],
+        },
         links: [{ label: 'Browse businesses by city', href: '/cities' }, { label: 'Browse businesses by category', href: '/categories' }]
       },
       {
@@ -636,6 +831,12 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
         callout: 'No one can honestly guarantee a ranking position or a timeline. Anyone selling you a guaranteed first position on Google is selling you the guarantee, not the result.'
       },
       {
+        heading: 'How to Choose Which Local SEO Fix to Do First',
+        paragraphs: ['Work in the order a customer meets you: the profile that feeds Maps, then the consistency of your details, then the categories that match real searches, then reviews, then the channel where enquiries actually convert. None of these fixes requires money — they require accuracy and follow-through.'],
+        numbered: ['Claim or create your Google Business Profile with your real name, address and the phone you actually answer.', 'Audit your name, address and phone everywhere they appear and make them identical — one phone format, one name spelling.', 'Set your primary category to your main trade and list services in the words customers search with.', 'Ask for reviews after completed jobs, reply to every review, and never buy or incentivise them.', 'Make your WhatsApp number consistent across your Google profile, LocalePak listing and website — and answer fast, with price range, availability and location.'],
+        links: [{ label: 'Add the matching LocalePak listing', href: '/add-business' }, { label: 'Read the free listing checklist', href: '/blog/free-business-listing-checklist-pakistan' }]
+      },
+      {
         heading: 'Frequently asked questions',
         paragraphs: ['How long does local SEO take to show results? Profile and listing corrections can be reflected within days to a few weeks, while competitive positions build over a longer period of consistent information and real customer activity. There is no fixed timeline, and anyone quoting you one is guessing.', 'Do I need a website if I have a Google Business Profile? A profile plus a complete directory listing can carry a small business a long way. A website adds control — your own pages for each service, your own contact routes — and the two work best when the details on both are identical.', 'Is a LocalePak listing a substitute for a Google Business Profile? No — they do different jobs. Google’s profile feeds Maps and the map pack; directory listings corroborate your details across the web and put you on the category and city pages customers browse. Consistency across both is the point.', 'Can I rank in a city where I have no office? Only honestly — if you genuinely serve that city, present yourself as a service-area business there. A fake address or a mailbox pin risks suspension and misleads customers.']
       }
@@ -644,6 +845,43 @@ export const NEW_BLOG_CONTENT: Record<string, BlogContentDocument> = {
       { label: 'Google Business Profile help centre', href: 'https://support.google.com/business' },
       { label: 'Google guidance on people-first content', href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
       { label: 'LocalePak professional profile guide', href: '/blog/how-to-build-a-professional-profile-pakistan' }
+    ]
+  },
+  'top-3-places-in-multan': {
+    intro: 'Multan is known as the City of Saints. It is one of the oldest living cities in Asia, sitting on the east bank of the Chenab in southern Punjab, and its skyline is defined by the blue-tiled domes of Sufi shrines rising above the old walled city. If you have one day in Multan, these are the three places to see first. All three sit on or around the same old fort mound, so you can cover them on foot in a single morning.',
+    sections: [
+      {
+        heading: '1. Shrine of Shah Rukn-e-Alam — the dome that defines Multan',
+        paragraphs: ['The Shrine of Shah Rukn-e-Alam is the image most associated with Multan worldwide, and the first stop on any visit. Built between 1320 and 1324, it is an octagonal Tughluq-era tomb, about 35 metres tall, and one of the finest examples of medieval Islamic architecture in South Asia. Its dome is reputedly among the largest in South Asia, and the tomb is on UNESCO’s tentative list.', 'Shah Rukn-e-Alam was the grandson and successor of Bahauddin Zakariya, and his shrine stands on a small hillock at the edge of Qasim Bagh, behind the old fort ruins, visible as soon as you enter the city. Come early in the morning, when the light is soft on the brick and tilework and the crowds are thinner. Dress modestly, remove your shoes before entering, and ask before taking photographs inside.'],
+        links: [{ label: 'Browse Multan businesses', href: '/city/multan/' }]
+      },
+      {
+        heading: '2. Shrine of Bahauddin Zakariya — older, quieter, equally extraordinary',
+        paragraphs: ['Less than a kilometre from the Rukn-e-Alam shrine, and consistently less crowded, stands the shrine of the saint who shaped Multan’s spiritual identity. Bahauddin Zakariya settled in Multan in 1222 and died in 1267. He was a leading figure of the Suhrawardi order, and his tomb, built in 1262, became the prototype for the distinct architectural style followed by many of the later shrines in Multan. It was one of the very first to be decorated with the signature blue Multani tilework.', 'Visit the two shrines together: they are a short walk apart on the same hillock, and seeing them side by side shows how Multan’s shrine architecture developed from the 13th to the 14th century. The shrine is busiest during the annual urs, when qawwali fills the courtyards.']
+      },
+      {
+        heading: '3. Multan Fort (Qila Kohna) — the view every visitor misses',
+        paragraphs: ['Multan Fort, also called Qila Kohna or Fort Kohna, is the ancient citadel on the hill in the middle of the city. The fort once had 46 bastions and four entrance gates — Hareiri, Sikki, Khizri and Qasim — of which only the Qasim Gate still stands. It was severely damaged during Sikh rule and demolished during British rule in the 1800s, after the siege of 1848–49.', 'Today the fort mound is Qasim Bagh, a park with a viewpoint over the city on its western side — the only place in Multan that gives you an aerial sense of how the old city is laid out. The two great shrines sit on the mound itself, and the grounds also hold a small cricket stadium and the memorial obelisk for Lieutenant Alexander Vans Agnew. Walk the mound at sunset for the best view across the walled city.']
+      },
+      {
+        heading: 'If you have more time',
+        paragraphs: ['Two more landmarks sit within walking distance of the fort mound. Ghanta Ghar, the colonial-era clock tower built in the late 1800s in the Indo-Saracenic style, anchors the old city bazaars and works as a navigation point for the whole old city. Next to it, Hussain Agahi Bazaar is where you buy Multan’s famous blue pottery — and pick up sohan halwa, the sweet to take home.'],
+        links: [{ label: 'Explore Multan on LocalePak', href: '/city/multan/' }, { label: 'Browse all cities', href: '/cities' }]
+      },
+      {
+        heading: 'Best time to visit Multan',
+        paragraphs: ['Come between November and February. Summers in Multan are among the hottest in Pakistan, while the winter months are mild and comfortable for walking the fort mound and the walled city. The main shrines are close together, and the walled city is best explored on foot — enter through gates such as Bohar, Haram, Delhi or Lohari into lanes of spice sellers, cloth merchants and craftsmen.']
+      },
+      {
+        heading: 'Plan your visit with LocalePak',
+        paragraphs: ['Use LocalePak to find what you need around these places — restaurants, hotels, transport and shops in Multan — and check opening hours and contact details before you go. If you run a business near any of these landmarks, you can add a free listing on LocalePak so visitors can find you.'],
+        links: [{ label: 'Add your business free', href: '/add-business' }, { label: 'Search the directory', href: '/search' }]
+      }
+    ],
+    sources: [
+      { label: 'Trek.pk: Multan City Guide', href: 'https://trek.pk/places/multan' },
+      { label: 'Mosafir: What to Do in Multan 2026', href: 'https://mosafir.pk/blogs/what-to-do-in-multan-in-2026-a-guide-to-shrines-and-the-citys-best-kept-secrets' },
+      { label: 'Zameen Blog: Travel Guide to Multan', href: 'https://zameen.com/blog/travel-guide-multan.html' }
     ]
   }
 }
