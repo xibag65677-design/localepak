@@ -7,6 +7,7 @@ import { db } from '@/lib/firebase'
 import { doc, getDoc, updateDoc } from 'firebase/firestore'
 import { toast } from 'sonner'
 import { safeErrorMessage } from '@/lib/user-error'
+import { revalidateApprovedListing } from '@/lib/revalidate'
 import { ArrowLeft, X, Plus } from 'lucide-react'
 import { CITIES, CATEGORIES } from '@/lib/data'
 import { StatusBadge } from '@/components/admin-shared'
@@ -103,6 +104,17 @@ export default function AdminEditBusinessPage() {
         description: form.description.trim(),
         tags: tagsText.split(',').map((t) => t.trim()).filter(Boolean),
         services,
+      })
+      // Refresh the public pages right away — the detail page is
+      // ISR-cached with a 2-year revalidate, so without this an edit
+      // stays invisible on the public page until the next deploy.
+      // Best effort by design (lib/revalidate.ts swallows errors),
+      // so a revalidation failure never fails the save itself.
+      await revalidateApprovedListing({
+        kind: 'business',
+        slug: slug || undefined,
+        category: form.category,
+        city: form.city,
       })
       toast.success('Business updated.')
       router.push('/admin/businesses')
