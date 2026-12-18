@@ -208,4 +208,7 @@ WEBSITE-INFO.txt
 *.docx
 *.zip
 docx_extracted/
-scratch/
+scratch/.open-next/
+.wrangler/
+.dev.vars*
+cloudflare-env.d.ts

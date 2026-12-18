@@ -1,20 +1,13 @@
 import { NextResponse } from 'next/server'
-import fs from 'fs'
-import path from 'path'
 
 export const dynamic = 'force-static'
 export const revalidate = 604800
 
+// Inline content: Cloudflare Workers has no filesystem to read
+// public/ads.txt from at runtime. Keep in sync with public/ads.txt.
+const content = ''
+
 export async function GET() {
-  const filePath = path.join(process.cwd(), 'public', 'ads.txt')
-  let content = ''
-
-  try {
-    if (fs.existsSync(filePath)) {
-      content = fs.readFileSync(filePath, 'utf8')
-    }
-  } catch (_) {}
-
   return new NextResponse(content, {
     status: 200,
     headers: {
